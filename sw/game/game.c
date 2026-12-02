@@ -1,74 +1,199 @@
-/*
- * game.c -- KERANGKA GAME (diisi oleh kelompok)
- *
- * Pilih game sesuai yang ditetapkan dosen:
- *   - Pong 2 pemain
- *   - Snake
- *   - Penembak luar angkasa mini
- *
- * Aturan:
- *   - Hanya gunakan fungsi dari hal.h agar game berjalan di laptop DAN di FPGA.
- *   - Uji di laptop :  make pc APP=game
- *   - Jalankan di FPGA: make rv APP=game  lalu Generate Bitstream di Vivado.
- *
- * Tips:
- *   - Jangan hapus seluruh layar setiap frame (fb_clear lambat & berkedip):
- *     hapus objek di posisi lama, lalu gambar di posisi baru (lihat demo.c).
- *   - RV32I tidak punya instruksi kali/bagi: * / % dengan variabel dihitung
- *     software (lebih lambat). Gunakan geser (<<, >>) bila memungkinkan.
- *   - Gunakan state machine untuk layar: menu -> main -> game over -> menu.
- */
 #include "hal.h"
+#include <stdint.h>
 
-typedef enum {
-    ST_MENU,        /* TODO: halaman muka */
-    ST_PLAY,
-    ST_GAMEOVER
-} state_t;
+#define CELL       4
+#define GRID_W     40
+#define GRID_H     30
+#define MAX_LEN    (GRID_W * GRID_H)
+#define MOVE_EVERY 8        /* << UBAH: makin kecil makin cepat ularnya */
+
+#define COL_BG     0x00
+#define COL_SNAKE  0x1C     /* << UBAH warna badan ular kalau mau beda */
+#define COL_HEAD   0x3D     /* << UBAH warna kepala ular */
+#define COL_FOOD   0xE0
+#define COL_WALL   0xFF
+#define COL_TEXT   0xFF
+
+typedef enum { ST_MENU, ST_PLAY, ST_GAMEOVER } state_t;
 
 typedef struct {
     state_t state;
     int score1, score2;
-    /* TODO: posisi, kecepatan, ukuran, array objek, dll. */
+
+    uint8_t body_x[MAX_LEN];
+    uint8_t body_y[MAX_LEN];
+    uint8_t len;
+    int8_t  dx, dy;
+    int8_t  next_dx, next_dy;
+    uint8_t food_x, food_y;
+    uint16_t move_timer;
+    uint8_t entered;    /* flag: layar baru dimasuki, gambar sekali saja */
 } game_t;
 
-static void game_init(game_t *g)
-{
-    g->state  = ST_PLAY;
+/* ---------- bantuan ---------- */
+
+static uint8_t on_snake(const game_t *g, uint8_t x, uint8_t y) {
+    for (uint8_t i = 0; i < g->len; i++)
+        if (g->body_x[i] == x && g->body_y[i] == y) return 1;
+    return 0;
+}
+
+static void spawn_food(game_t *g) {
+    uint8_t x, y;
+    do {
+        x = rand16() % GRID_W;
+        y = rand16() % GRID_H;
+    } while (on_snake(g, x, y));
+    g->food_x = x;
+    g->food_y = y;
+}
+
+static void draw_cell(uint8_t gx, uint8_t gy, uint8_t color) {
+    fb_rect(gx * CELL, gy * CELL, CELL, CELL, color);
+}
+
+/* ---------- MENU ---------- */
+
+static void draw_menu(const game_t *g) {
+    (void)g;
+    fb_clear(COL_BG);
+    fb_text_big(20, 30, "SNAKE", COL_TEXT, 2);
+    fb_text(10, 70, "KELOMPOK 6 - SISTEM TERTANAM", COL_TEXT); /* << UBAH: nama kelompok/anggota */
+    fb_text(14, 90, "WASD / PANAH UNTUK GERAK", COL_TEXT);
+    fb_text(10, 100, "TEKAN ENTER UNTUK MULAI", COL_TEXT);
+}
+
+/* ---------- PLAY ---------- */
+
+static void snake_reset(game_t *g) {
+    g->len = 3;
+    uint8_t cx = GRID_W / 2, cy = GRID_H / 2;
+    for (uint8_t i = 0; i < g->len; i++) {
+        g->body_x[i] = cx - i;
+        g->body_y[i] = cy;
+    }
+    g->dx = 1; g->dy = 0;
+    g->next_dx = 1; g->next_dy = 0;
+    g->move_timer = 0;
+    g->score1 = 0;
+    spawn_food(g);
+}
+
+static void draw_play_full(const game_t *g) {
+    fb_clear(COL_BG);
+    fb_frame(0, 0, GRID_W * CELL, GRID_H * CELL, COL_WALL);
+    for (uint8_t i = 0; i < g->len; i++)
+        draw_cell(g->body_x[i], g->body_y[i], (i == 0) ? COL_HEAD : COL_SNAKE);
+    draw_cell(g->food_x, g->food_y, COL_FOOD);
+    score_show(g->score1, 0);
+}
+
+static void game_play_input(game_t *g) {
+    if ((key_down(KEY_UP) || key_down(KEY_W)) && g->dy == 0)        { g->next_dx = 0; g->next_dy = -1; }
+    else if ((key_down(KEY_DOWN) || key_down(KEY_S)) && g->dy == 0) { g->next_dx = 0; g->next_dy = 1; }
+    else if ((key_down(KEY_LEFT) || key_down(KEY_A)) && g->dx == 0) { g->next_dx = -1; g->next_dy = 0; }
+    else if ((key_down(KEY_RIGHT) || key_down(KEY_D)) && g->dx == 0){ g->next_dx = 1; g->next_dy = 0; }
+}
+
+static void game_play_update(game_t *g) {
+    g->move_timer++;
+    if (g->move_timer < MOVE_EVERY) return;
+    g->move_timer = 0;
+
+    g->dx = g->next_dx;
+    g->dy = g->next_dy;
+
+    int newx = (int)g->body_x[0] + g->dx;
+    int newy = (int)g->body_y[0] + g->dy;
+
+    if (newx < 0 || newx >= GRID_W || newy < 0 || newy >= GRID_H) {
+        g->state = ST_GAMEOVER; g->entered = 0; return;
+    }
+    if (on_snake(g, (uint8_t)newx, (uint8_t)newy)) {
+        g->state = ST_GAMEOVER; g->entered = 0; return;
+    }
+
+    uint8_t ate = (newx == g->food_x && newy == g->food_y);
+    uint8_t old_tail_x = g->body_x[g->len - 1];
+    uint8_t old_tail_y = g->body_y[g->len - 1];
+
+    if (ate && g->len < MAX_LEN) g->len++;
+
+    for (uint8_t i = g->len - 1; i > 0; i--) {
+        g->body_x[i] = g->body_x[i - 1];
+        g->body_y[i] = g->body_y[i - 1];
+    }
+    g->body_x[0] = (uint8_t)newx;
+    g->body_y[0] = (uint8_t)newy;
+
+    if (!ate) draw_cell(old_tail_x, old_tail_y, COL_BG);
+    draw_cell(g->body_x[1], g->body_y[1], COL_SNAKE);
+    draw_cell(g->body_x[0], g->body_y[0], COL_HEAD);
+
+    if (ate) {
+        g->score1++;
+        if (g->score1 > 99) g->score1 = 99;
+        score_show(g->score1, 0);
+        spawn_food(g);
+        draw_cell(g->food_x, g->food_y, COL_FOOD);
+    }
+}
+
+/* ---------- GAME OVER ---------- */
+
+static void draw_gameover(const game_t *g) {
+    fb_clear(COL_BG);
+    fb_text_big(20, 40, "GAME OVER", COL_TEXT, 2);
+    fb_number(60, 65, g->score1, COL_TEXT);
+    fb_text(6, 90, "TEKAN ENTER UNTUK ULANG", COL_TEXT);
+}
+
+/* ================== 4 fungsi wajib ================== */
+
+static void game_init(game_t *g) {
+    g->state = ST_MENU;
     g->score1 = 0;
     g->score2 = 0;
-    /* TODO: nilai awal semua objek game */
+    g->entered = 0;
 }
 
-static void game_input(game_t *g)
-{
-    (void)g;
-    /* TODO: baca tombol dengan key_down() / key_pressed()
-     *       contoh: if (key_down(KEY_W)) ...                       */
+static void game_input(game_t *g) {
+    if (g->state == ST_PLAY) game_play_input(g);
 }
 
-static void game_update(game_t *g)
-{
-    (void)g;
-    /* TODO: gerak objek, deteksi tabrakan, aturan skor, kondisi game over */
-}
-
-static void game_draw(const game_t *g)
-{
-    /* Sementara: tampilkan pesan. Ganti dengan tampilan game Anda. */
-    static int drawn = 0;
-    if (!drawn) {
-        fb_clear(COLOR_BLACK);
-        fb_text(4, 4, "GAME BELUM DIBUAT", COLOR_WHITE);
-        fb_text(4, 12, "LENGKAPI SW/GAME/GAME.C", COLOR_GRAY);
-        drawn = 1;
+static void game_update(game_t *g) {
+    switch (g->state) {
+    case ST_MENU:
+        if (!g->entered) { draw_menu(g); g->entered = 1; }
+        if (key_pressed(KEY_ENTER) || key_pressed(KEY_SPACE)) {
+            snake_reset(g);
+            g->state = ST_PLAY;
+            g->entered = 0;
+        }
+        break;
+    case ST_PLAY:
+        if (!g->entered) { draw_play_full(g); g->entered = 1; }
+        game_play_update(g);
+        break;
+    case ST_GAMEOVER:
+        if (!g->entered) { draw_gameover(g); g->entered = 1; }
+        if (key_pressed(KEY_ENTER) || key_pressed(KEY_SPACE)) {
+            g->state = ST_MENU;
+            g->entered = 0;
+        }
+        break;
     }
-    score_show(g->score1, g->score2);
 }
 
-int main(void)
-{
-    game_t g;
+static void game_draw(const game_t *g) {
+    (void)g;
+    /* Semua gambar dilakukan langsung di game_update() di atas,
+       supaya tahu kapan ekor dihapus / makanan baru muncul
+       tanpa perlu fb_clear() setiap frame. */
+}
+
+int main(void) {
+    static game_t g;
     hal_init();
     game_init(&g);
     for (;;) {
@@ -77,4 +202,5 @@ int main(void)
         game_update(&g);
         game_draw(&g);
     }
+    return 0;
 }
