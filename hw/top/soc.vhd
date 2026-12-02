@@ -11,8 +11,10 @@
 --   0x2000_0010  FRAME  (baca)  penghitung frame, naik 1 setiap vblank (60 Hz)
 --   0x2000_0014  RAND   (baca)  angka acak 16 bit (LFSR berjalan bebas)
 --   0x2000_0018  KEYEVT (baca)  event keyboard terakhir (lihat key_state.vhd)
+--   0x2000_0020  TIMER  (baca)  [PENGEMBANGAN] Langkah 7 - siklus 32 bit, berjalan
+--                                bebas mengikuti clk, dipakai mengukur waktu game_update()
 --   0x2000_0100 - 0x2000_011C  KEYS (baca) 256 bit status tombol, 8 word
---   [PENGEMBANGAN] periferal baru: gunakan alamat 0x2000_0020 ke atas
+--   [PENGEMBANGAN] periferal baru lain: gunakan alamat 0x2000_0024 ke atas
 --
 -- Semua pembacaan bus berlatensi 1 siklus (seperti BRAM).
 -- =============================================================================
@@ -67,6 +69,9 @@ architecture rtl of soc is
   signal kvalid : std_logic;
   signal keys : std_logic_vector(255 downto 0);
   signal kevt : std_logic_vector(31 downto 0);
+
+  -- [PENGEMBANGAN] Langkah 7 - Periferal timer: siklus 32 bit berjalan bebas
+  signal cycle_cnt : unsigned(31 downto 0) := (others => '0');
 begin
 
   -- ---------------------------------------------------------------------------
@@ -141,6 +146,7 @@ begin
           when "000100" => io_dout <= std_logic_vector(frame_cnt);    -- 0x010
           when "000101" => io_dout(15 downto 0) <= lfsr;              -- 0x014
           when "000110" => io_dout <= kevt;                           -- 0x018
+          when "001000" => io_dout <= std_logic_vector(cycle_cnt);    -- 0x020 [PENGEMBANGAN] timer
           when others   => null;
         end case;
       end if;
@@ -172,6 +178,18 @@ begin
       elsif frame_tick = '1' then
         frame_cnt <= frame_cnt + 1;
       end if;
+    end if;
+  end process;
+
+  -- ---------------------------------------------------------------------------
+  -- [PENGEMBANGAN] Langkah 7 - Periferal timer: naik 1 setiap clock inti,
+  -- sengaja TIDAK direset oleh rst, supaya tetap bisa dipakai sebagai acuan
+  -- waktu yang berjalan bebas (boleh overflow, hanya selisihnya yang dipakai).
+  -- ---------------------------------------------------------------------------
+  process (clk)
+  begin
+    if rising_edge(clk) then
+      cycle_cnt <= cycle_cnt + 1;
     end if;
   end process;
 
