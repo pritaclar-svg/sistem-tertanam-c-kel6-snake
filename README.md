@@ -32,7 +32,7 @@ antarmukanya, dan mengerjakan satu tugas hardware RISC-V.
 | 7 | Tugas hardware RISC-V | Yuda Waskito |
 | 8 | Integrasi di board dan pengukuran sumber daya | — |
 | 9 | Analisis lintas ISA (x86/ARM/RISC-V) | — |
-| 10 | Dokumentasi dan video | — |
+| 10 | Dokumentasi dan video | Yuda Waskito |
 
 ---
 
