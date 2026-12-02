@@ -28,6 +28,10 @@ typedef struct {
     uint8_t food_x, food_y;
     uint16_t move_timer;
     uint8_t entered;    /* flag: layar baru dimasuki, gambar sekali saja */
+
+    /* [PENGEMBANGAN] Langkah 7 - Periferal timer: siklus terpakai game_update() */
+    uint32_t upd_cycles_last;  /* siklus pada panggilan game_update() terakhir   */
+    uint32_t upd_cycles_max;   /* siklus terbanyak yang pernah tercatat (laporan) */
 } game_t;
 
 /* ---------- bantuan ---------- */
@@ -155,6 +159,8 @@ static void game_init(game_t *g) {
     g->score1 = 0;
     g->score2 = 0;
     g->entered = 0;
+    g->upd_cycles_last = 0;
+    g->upd_cycles_max = 0;
 }
 
 static void game_input(game_t *g) {
@@ -199,8 +205,25 @@ int main(void) {
     for (;;) {
         wait_vsync();
         game_input(&g);
+
+        /* [PENGEMBANGAN] Langkah 7 - ukur lama eksekusi game_update() dengan
+         * periferal timer (siklus 32 bit). Pengurangan tak bertanda tetap
+         * benar walau timer_cycles() sempat overflow di antara t0 dan t1. */
+        uint32_t t0 = timer_cycles();
         game_update(&g);
+        uint32_t t1 = timer_cycles();
+        g.upd_cycles_last = t1 - t0;
+        if (g.upd_cycles_last > g.upd_cycles_max)
+            g.upd_cycles_max = g.upd_cycles_last;
+
         game_draw(&g);
+
+        /* SW0 dinaikkan = 7-segment menampilkan siklus terbanyak (heksa),
+           SW0 diturunkan = kembali ke tampilan skor seperti biasa. */
+        if (sw_read() & 0x0001)
+            seg7_hex((uint16_t)g.upd_cycles_max);
+        else
+            score_show(g.score1, g.score2);
     }
     return 0;
 }
