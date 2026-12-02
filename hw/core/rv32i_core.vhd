@@ -53,6 +53,7 @@ architecture rtl of rv32i_core is
   signal instr  : std_logic_vector(31 downto 0);
   signal opcode : std_logic_vector(6 downto 0);
   signal funct3 : std_logic_vector(2 downto 0);
+  signal funct7 : std_logic_vector(6 downto 0);   -- [PENGEMBANGAN] Ekstensi M: funct7 penuh
   signal f7b5   : std_logic;
   signal rd, rs1, rs2 : std_logic_vector(4 downto 0);
 
@@ -89,6 +90,7 @@ begin
   rs1    <= instr(19 downto 15);
   rs2    <= instr(24 downto 20);
   f7b5   <= instr(30);
+  funct7 <= instr(31 downto 25);
 
   imm_i <= unsigned(resize(signed(instr(31 downto 20)), 32));
   -- std_logic_vector'(...) = qualified expression: memastikan hasil '&' bertipe std_logic_vector
@@ -106,22 +108,36 @@ begin
   -- ---------------------------------------------------------------------------
   -- ALU decoder: funct3 (+ instr[30]) -> operasi ALU
   -- ---------------------------------------------------------------------------
-  process (funct3, f7b5, opcode)
+  process (funct3, f7b5, funct7, opcode)
   begin
-    case funct3 is
-      when "000" =>
-        if opcode = OPC_OP and f7b5 = '1' then alu_op <= ALU_SUB; else alu_op <= ALU_ADD; end if;
-      when "001" => alu_op <= ALU_SLL;
-      when "010" => alu_op <= ALU_SLT;
-      when "011" => alu_op <= ALU_SLTU;
-      when "100" => alu_op <= ALU_XOR;
-      when "101" =>
-        if f7b5 = '1' then alu_op <= ALU_SRA; else alu_op <= ALU_SRL; end if;
-      when "110" => alu_op <= ALU_OR;
-      when others => alu_op <= ALU_AND;
-    end case;
-    -- [PENGEMBANGAN] Ekstensi M: bila opcode = OPC_OP dan instr[31:25] = "0000001",
-    --                pilih operasi mul/mulh/div/rem sesuai funct3.
+    -- [PENGEMBANGAN] Ekstensi M (Langkah 7) -- diisi: funct7=0000001 pada
+    -- opcode OP (R-type) menandai instruksi mul/div, dipilih lewat funct3
+    -- seperti di tabel RV32M (Harris & Harris Bab 6).
+    if opcode = OPC_OP and funct7 = FUNCT7_MULDIV then
+      case funct3 is
+        when "000"  => alu_op <= ALU_MUL;
+        when "001"  => alu_op <= ALU_MULH;
+        when "010"  => alu_op <= ALU_MULHSU;
+        when "011"  => alu_op <= ALU_MULHU;
+        when "100"  => alu_op <= ALU_DIV;
+        when "101"  => alu_op <= ALU_DIVU;
+        when "110"  => alu_op <= ALU_REM;
+        when others => alu_op <= ALU_REMU;
+      end case;
+    else
+      case funct3 is
+        when "000" =>
+          if opcode = OPC_OP and f7b5 = '1' then alu_op <= ALU_SUB; else alu_op <= ALU_ADD; end if;
+        when "001" => alu_op <= ALU_SLL;
+        when "010" => alu_op <= ALU_SLT;
+        when "011" => alu_op <= ALU_SLTU;
+        when "100" => alu_op <= ALU_XOR;
+        when "101" =>
+          if f7b5 = '1' then alu_op <= ALU_SRA; else alu_op <= ALU_SRL; end if;
+        when "110" => alu_op <= ALU_OR;
+        when others => alu_op <= ALU_AND;
+      end case;
+    end if;
   end process;
 
   alu_b <= rs2_val when opcode = OPC_OP else std_logic_vector(imm_i);
