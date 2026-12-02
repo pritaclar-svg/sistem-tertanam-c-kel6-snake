@@ -173,3 +173,16 @@ void seg7_hex(uint16_t v)
 }
 
 void led_set(uint16_t v) { (void)v; }
+
+/* [PENGEMBANGAN] Langkah 7 - Periferal timer: di laptop tidak ada counter siklus
+ * prosesor FPGA, jadi dipakai jam performa SDL2 (nanodetik) yang diskalakan agar
+ * sebanding dengan clock inti di board (25 MHz). Ini HANYA untuk uji logika di
+ * laptop; angka siklus yang dilaporkan di jobsheet harus diambil dari Basys 3.
+ */
+uint32_t timer_cycles(void)
+{
+    static Uint64 freq = 0;
+    if (!freq) freq = SDL_GetPerformanceFrequency();
+    Uint64 t = SDL_GetPerformanceCounter();
+    return (uint32_t)((t * 25000000ull) / freq);
+}
