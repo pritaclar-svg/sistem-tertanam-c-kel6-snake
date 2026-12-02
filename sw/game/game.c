@@ -14,7 +14,8 @@
 #define COL_WALL   0xFF
 #define COL_TEXT   0xFF
 
-typedef enum { ST_MENU, ST_PLAY, ST_GAMEOVER } state_t;
+/* [PENGEMBANGAN] Langkah 8 - tambah ST_PAUSE untuk layar jeda (tombol P) */
+typedef enum { ST_MENU, ST_PLAY, ST_PAUSE, ST_GAMEOVER } state_t;
 
 typedef struct {
     state_t state;
@@ -28,6 +29,10 @@ typedef struct {
     uint8_t food_x, food_y;
     uint16_t move_timer;
     uint8_t entered;    /* flag: layar baru dimasuki, gambar sekali saja */
+
+    /* [PENGEMBANGAN] Langkah 8 - fitur bonus Snake (Bagian G.2):
+       skor tertinggi bertahan selama board menyala (tidak direset tiap game baru) */
+    uint8_t high_score;
 
     /* [PENGEMBANGAN] Langkah 7 - Periferal timer: siklus terpakai game_update() */
     uint32_t upd_cycles_last;  /* siklus pada panggilan game_update() terakhir   */
@@ -56,15 +61,26 @@ static void draw_cell(uint8_t gx, uint8_t gy, uint8_t color) {
     fb_rect(gx * CELL, gy * CELL, CELL, CELL, color);
 }
 
+/* [PENGEMBANGAN] Langkah 8 - fitur bonus Snake (Bagian G.2):
+   "level kecepatan naik seiring skor". Setiap 5 poin, jeda antar gerak
+   dikurangi 1 frame, dengan batas bawah supaya ular tetap bisa dikendalikan. */
+static uint8_t move_every_for_score(int score) {
+    int e = MOVE_EVERY - (score / 5);
+    if (e < 3) e = 3;
+    return (uint8_t)e;
+}
+
 /* ---------- MENU ---------- */
 
 static void draw_menu(const game_t *g) {
-    (void)g;
     fb_clear(COL_BG);
     fb_text_big(20, 30, "SNAKE", COL_TEXT, 2);
     fb_text(10, 70, "KELOMPOK 6 - SISTEM TERTANAM", COL_TEXT); /* << UBAH: nama kelompok/anggota */
     fb_text(14, 90, "WASD / PANAH UNTUK GERAK", COL_TEXT);
     fb_text(10, 100, "TEKAN ENTER UNTUK MULAI", COL_TEXT);
+    /* [PENGEMBANGAN] Langkah 8 - fitur bonus: skor tertinggi selama board menyala */
+    fb_text(10, 111, "SKOR TERTINGGI:", COL_TEXT);
+    fb_number(96, 111, g->high_score, COL_TEXT);
 }
 
 /* ---------- PLAY ---------- */
@@ -101,7 +117,7 @@ static void game_play_input(game_t *g) {
 
 static void game_play_update(game_t *g) {
     g->move_timer++;
-    if (g->move_timer < MOVE_EVERY) return;
+    if (g->move_timer < move_every_for_score(g->score1)) return;   /* [PENGEMBANGAN] Langkah 8 */
     g->move_timer = 0;
 
     g->dx = g->next_dx;
@@ -137,18 +153,34 @@ static void game_play_update(game_t *g) {
     if (ate) {
         g->score1++;
         if (g->score1 > 99) g->score1 = 99;
+        if (g->score1 > g->high_score) g->high_score = (uint8_t)g->score1;  /* [PENGEMBANGAN] Langkah 8 */
         score_show(g->score1, 0);
         spawn_food(g);
         draw_cell(g->food_x, g->food_y, COL_FOOD);
     }
 }
 
+/* ---------- JEDA ---------- */
+/* [PENGEMBANGAN] Langkah 8 - layar jeda (Bagian G.4). Hanya menggambar kotak
+   di tengah tanpa fb_clear(), supaya papan permainan di belakangnya tidak
+   hilang; saat dilanjutkan, draw_play_full() yang menggambar ulang semuanya. */
+static void draw_pause(const game_t *g) {
+    (void)g;
+    fb_rect(36, 48, 88, 26, COL_BG);
+    fb_frame(36, 48, 88, 26, COL_WALL);
+    fb_text_big(48, 53, "JEDA", COL_TEXT, 2);
+    fb_text(40, 66, "TEKAN P LAGI", COL_TEXT);
+}
+
 /* ---------- GAME OVER ---------- */
 
 static void draw_gameover(const game_t *g) {
     fb_clear(COL_BG);
-    fb_text_big(20, 40, "GAME OVER", COL_TEXT, 2);
-    fb_number(60, 65, g->score1, COL_TEXT);
+    fb_text_big(20, 30, "GAME OVER", COL_TEXT, 2);
+    fb_text(20, 55, "SKOR:", COL_TEXT);
+    fb_number(60, 55, g->score1, COL_TEXT);
+    fb_text(20, 65, "TERTINGGI:", COL_TEXT);        /* [PENGEMBANGAN] Langkah 8 */
+    fb_number(84, 65, g->high_score, COL_TEXT);
     fb_text(6, 90, "TEKAN ENTER UNTUK ULANG", COL_TEXT);
 }
 
@@ -159,6 +191,7 @@ static void game_init(game_t *g) {
     g->score1 = 0;
     g->score2 = 0;
     g->entered = 0;
+    g->high_score = 0;   /* [PENGEMBANGAN] Langkah 8 - reset sekali saat boot saja */
     g->upd_cycles_last = 0;
     g->upd_cycles_max = 0;
 }
@@ -179,7 +212,19 @@ static void game_update(game_t *g) {
         break;
     case ST_PLAY:
         if (!g->entered) { draw_play_full(g); g->entered = 1; }
+        if (key_pressed(KEY_P)) {                 /* [PENGEMBANGAN] Langkah 8 - jeda */
+            g->state = ST_PAUSE;
+            g->entered = 0;
+            break;
+        }
         game_play_update(g);
+        break;
+    case ST_PAUSE:                                /* [PENGEMBANGAN] Langkah 8 */
+        if (!g->entered) { draw_pause(g); g->entered = 1; }
+        if (key_pressed(KEY_P)) {
+            g->state = ST_PLAY;
+            g->entered = 0;                        /* draw_play_full() gambar ulang semuanya */
+        }
         break;
     case ST_GAMEOVER:
         if (!g->entered) { draw_gameover(g); g->entered = 1; }
