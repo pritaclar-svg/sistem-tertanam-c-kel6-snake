@@ -8,13 +8,13 @@
 #
 # APP   : demo | selftest | game        (folder di sw/)
 # MARCH : rv32i (bawaan) | rv32im (setelah ekstensi M ditambahkan ke inti)
-# CROSS : awalan cross-compiler, bawaan riscv-none-elf- (xPack)
+# CROSS : awalan cross-compiler, bawaan riscv64-unknown-elf- (xPack)
 #         contoh Ubuntu: make rv CROSS=riscv64-unknown-elf-
 # =============================================================================
 
 APP    ?= demo
 MARCH  ?= rv32i
-CROSS  ?= riscv-none-elf-
+CROSS  ?= riscv64-unknown-elf-
 PYTHON ?= python3
 GHDL   ?= ghdl
 
@@ -32,7 +32,7 @@ endif
 PC_CC     ?= gcc
 PC_CFLAGS := -O2 -Wall -Wextra -I$(COMMON) $(shell sdl2-config --cflags)
 ifeq ($(OS),Windows_NT)
-PC_LIBS   := -lmingw32 -lSDL2          # MSYS2 UCRT64: aplikasi konsol + SDL2
+PC_LIBS   := -lmingw32 -lSDL2main -lSDL2          # MSYS2 UCRT64: aplikasi konsol + SDL2
 else
 PC_LIBS   := $(shell sdl2-config --libs)
 endif
