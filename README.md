@@ -8,6 +8,32 @@ Kit ini berisi **SoC RISC-V lengkap** (prosesor RV32I, memori, VGA, keyboard PS/
 simulasi. Tugas kelompok: membuat game di `sw/game/game.c`, mengembangkan
 antarmukanya, dan mengerjakan satu tugas hardware RISC-V.
 
+## Anggota Kelompok
+
+**Kelompok 6 — Kelas C — Game: Snake**
+
+| Nama | NIM |
+|---|---|
+| Muhammad Ilham Wicaksono | 25090620022 |
+| Yuda Waskito | 25090620025 |
+| Prita Clarisa | 25090620028 |
+| Tegar Fasihuddin Antoro | 25090620030 |
+
+## Pembagian Tugas
+
+| Langkah | Kegiatan | Penanggung Jawab |
+|---|---|---|
+| 1 | Menyiapkan repositori kelompok | Prita Clarisa |
+| 2 | Menjalankan demo di laptop | Prita Clarisa |
+| 3 | Menjalankan demo di Basys 3 | Prita Clarisa |
+| 4 | Uji keyboard | Prita Clarisa |
+| 5 | Selftest dan simulasi prosesor | Prita Clarisa |
+| 6 | Merancang dan menulis game (sw/game/game.c) | Tegar Fasihuddin Antoro |
+| 7 | Tugas hardware RISC-V | — |
+| 8 | Integrasi di board dan pengukuran sumber daya | — |
+| 9 | Analisis lintas ISA (x86/ARM/RISC-V) | — |
+| 10 | Dokumentasi dan video | — |
+
 ---
 
 ## 1. Struktur folder
