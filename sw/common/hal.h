@@ -64,4 +64,14 @@ void score_show(int a, int b);    /* 7-segment: dua skor desimal 0..99          
 void seg7_hex(uint16_t v);        /* 7-segment: 4 digit heksa                     */
 void led_set(uint16_t v);         /* LED14..LED0 (LED15 = prosesor berhenti)       */
 
+/* ---- Timer (tugas hardware Langkah 7 - Periferal timer) ----------------------- */
+/* Penghitung siklus 32 bit, naik terus mengikuti clock inti (25 MHz di board).
+ * Dipakai untuk mengukur lama eksekusi game_update(): baca sebelum dan sesudah
+ * pemanggilan, lalu kurangkan (pengurangan tak bertanda tetap benar walau overflow).
+ * Di board: dibaca dari register MMIO baru 0x2000_0020 (lihat [PENGEMBANGAN] di
+ * hw/top/soc.vhd). Di laptop: disimulasikan dari jam performa SDL2, hanya untuk
+ * pembanding kasar saat pengembangan; angka untuk laporan harus dari board.
+ */
+uint32_t timer_cycles(void);
+
 #endif
