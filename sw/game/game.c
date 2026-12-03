@@ -33,6 +33,7 @@ typedef struct {
     /* [PENGEMBANGAN] Langkah 8 - fitur bonus Snake (Bagian G.2):
        skor tertinggi bertahan selama board menyala (tidak direset tiap game baru) */
     uint8_t high_score;
+    uint8_t no_walls;   /* [PENGEMBANGAN] Langkah 8 - fitur bonus: mode tanpa dinding (tembus ke sisi seberang) */
 
     /* [PENGEMBANGAN] Langkah 7 - Periferal timer: siklus terpakai game_update() */
     uint32_t upd_cycles_last;  /* siklus pada panggilan game_update() terakhir   */
@@ -81,6 +82,9 @@ static void draw_menu(const game_t *g) {
     /* [PENGEMBANGAN] Langkah 8 - fitur bonus: skor tertinggi selama board menyala */
     fb_text(10, 111, "SKOR TERTINGGI:", COL_TEXT);
     fb_number(96, 111, g->high_score, COL_TEXT);
+
+    /* [PENGEMBANGAN] Langkah 8 - fitur bonus: mode tanpa dinding */
+    fb_text(10, 80, g->no_walls ? "MODE: TANPA DINDING (M)" : "MODE: NORMAL (M)", COL_TEXT);
 }
 
 /* ---------- PLAY ---------- */
@@ -127,7 +131,12 @@ static void game_play_update(game_t *g) {
     int newy = (int)g->body_y[0] + g->dy;
 
     if (newx < 0 || newx >= GRID_W || newy < 0 || newy >= GRID_H) {
-        g->state = ST_GAMEOVER; g->entered = 0; return;
+        if (g->no_walls) {                        /* [PENGEMBANGAN] Langkah 8 - tembus ke sisi seberang */
+            newx = (newx + GRID_W) % GRID_W;
+            newy = (newy + GRID_H) % GRID_H;
+        } else {
+            g->state = ST_GAMEOVER; g->entered = 0; return;
+        }
     }
     if (on_snake(g, (uint8_t)newx, (uint8_t)newy)) {
         g->state = ST_GAMEOVER; g->entered = 0; return;
@@ -192,6 +201,7 @@ static void game_init(game_t *g) {
     g->score2 = 0;
     g->entered = 0;
     g->high_score = 0;   /* [PENGEMBANGAN] Langkah 8 - reset sekali saat boot saja */
+    g->no_walls = 0;   /* [PENGEMBANGAN] Langkah 8 - default: dinding aktif */
     g->upd_cycles_last = 0;
     g->upd_cycles_max = 0;
 }
@@ -204,6 +214,10 @@ static void game_update(game_t *g) {
     switch (g->state) {
     case ST_MENU:
         if (!g->entered) { draw_menu(g); g->entered = 1; }
+        if (key_pressed(KEY_M)) {                 /* [PENGEMBANGAN] Langkah 8 - ganti mode */
+            g->no_walls = !g->no_walls;
+            draw_menu(g);
+        }
         if (key_pressed(KEY_ENTER) || key_pressed(KEY_SPACE)) {
             snake_reset(g);
             g->state = ST_PLAY;
