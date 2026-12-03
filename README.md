@@ -194,3 +194,5 @@ Cari komentar `[PENGEMBANGAN]` di kode VHDL:
 - S. Harris & D. Harris, *Digital Design and Computer Architecture: RISC-V Edition*, 2021 (Bab 6, 7, 9).
 - F. Bruno, *FPGA Programming for Beginners*, 2021 (Bab 9 VGA, Bab 10 keyboard).
 - Digilent, *Basys 3 Reference Manual*.
+- Claude AI, *Anthropic*.
+- Gemini Education, *Google LLC*.
