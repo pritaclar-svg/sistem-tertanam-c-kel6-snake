@@ -30,7 +30,7 @@ antarmukanya, dan mengerjakan satu tugas hardware RISC-V.
 | 5 | Selftest dan simulasi prosesor | Prita Clarisa |
 | 6 | Merancang dan menulis game (sw/game/game.c) | Tegar Fasihuddin Antoro |
 | 7 | Tugas hardware RISC-V | Yuda Waskito |
-| 8 | Integrasi di board dan pengukuran sumber daya | Yuda Waskito |
+| 8 | Integrasi di board dan pengukuran sumber daya | - |
 | 9 | Analisis lintas ISA (x86/ARM/RISC-V) | — |
 | 10 | Dokumentasi dan video | Yuda Waskito |
 
