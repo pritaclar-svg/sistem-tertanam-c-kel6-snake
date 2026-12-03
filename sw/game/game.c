@@ -13,9 +13,31 @@
 #define COL_FOOD   0xE0
 #define COL_WALL   0xFF
 #define COL_TEXT   0xFF
+#define COL_HILITE 0xFC     /* kuning - bingkai ikon mode terpilih */
+
+#define ICON_W   28
+#define ICON_H   16
+#define ICON_A_X 24
+#define ICON_B_X 108
+#define ICON_Y   46
+#define CRASH_FRAMES 20     /* lama spark sebelum ke layar game over */
+#define COL_SPARK    0xFC   /* kuning */
+
+/* [PENGEMBANGAN] Langkah 8 - gambar ikon mode: kotak dinding (utuh) atau berlubang (tembus),
+   isi mini-ular biar jelas tema "nabrak tembok atau tidak" */
+static void draw_mode_icon(int x, int y, uint8_t nowall) {
+    int my = y + ICON_H / 2 - 1;
+    fb_frame(x, y, ICON_W, ICON_H, COL_WALL);
+    if (nowall) {
+        fb_rect(x,            my, 1, 2, COL_BG);
+        fb_rect(x + ICON_W-1, my, 1, 2, COL_BG);
+    }
+    for (int i = 0; i < 5; i++)
+        fb_rect(x + 3 + i * 5, my, 2, 2, (i == 4) ? COL_HEAD : COL_SNAKE);
+}
 
 /* [PENGEMBANGAN] Langkah 8 - tambah ST_PAUSE untuk layar jeda (tombol P) */
-typedef enum { ST_MENU, ST_PLAY, ST_PAUSE, ST_GAMEOVER } state_t;
+typedef enum { ST_MENU, ST_PLAY, ST_PAUSE, ST_CRASH, ST_GAMEOVER } state_t;
 
 typedef struct {
     state_t state;
@@ -38,6 +60,9 @@ typedef struct {
     /* [PENGEMBANGAN] Langkah 7 - Periferal timer: siklus terpakai game_update() */
     uint32_t upd_cycles_last;  /* siklus pada panggilan game_update() terakhir   */
     uint32_t upd_cycles_max;   /* siklus terbanyak yang pernah tercatat (laporan) */
+
+    uint8_t  crash_x, crash_y;   /* [PENGEMBANGAN] - titik tabrakan buat spark */
+    uint16_t crash_timer;
 } game_t;
 
 /* ---------- bantuan ---------- */
@@ -75,16 +100,37 @@ static uint8_t move_every_for_score(int score) {
 
 static void draw_menu(const game_t *g) {
     fb_clear(COL_BG);
-    fb_text_big(20, 30, "SNAKE", COL_TEXT, 2);
-    fb_text(10, 70, "KELOMPOK 6 - SISTEM TERTANAM", COL_TEXT); /* << UBAH: nama kelompok/anggota */
-    fb_text(14, 90, "WASD / PANAH UNTUK GERAK", COL_TEXT);
-    fb_text(10, 100, "TEKAN ENTER UNTUK MULAI", COL_TEXT);
-    /* [PENGEMBANGAN] Langkah 8 - fitur bonus: skor tertinggi selama board menyala */
-    fb_text(10, 111, "SKOR TERTINGGI:", COL_TEXT);
-    fb_number(96, 111, g->high_score, COL_TEXT);
 
-    /* [PENGEMBANGAN] Langkah 8 - fitur bonus: mode tanpa dinding */
-    fb_text(10, 80, g->no_walls ? "MODE: TANPA DINDING (M)" : "MODE: NORMAL (M)", COL_TEXT);
+    const char *t_snake = "SNAKE";
+    fb_text_big((SCREEN_W - fb_text_width(t_snake, 2)) / 2, 1, t_snake, COL_TEXT, 2);
+
+    const char *t_team = "KELOMPOK 6";
+    fb_text((SCREEN_W - fb_text_width(t_team, 1)) / 2, 15, t_team, COL_TEXT);
+
+    static const char *members[4] = {
+        "MUHAMMAD ILHAM WICAKSONO 25090620022",
+        "YUDA WASKITO 25090620025",
+        "PRITA CLARISA 25090620028",
+        "TEGAR FASIHUDDIN ANTORO 25090620030"
+    };
+    for (int i = 0; i < 4; i++)
+        fb_text((SCREEN_W - fb_text_width(members[i], 1)) / 2, 22 + i * 6, members[i], COL_TEXT);
+
+    draw_mode_icon(ICON_A_X, ICON_Y, 0);
+    draw_mode_icon(ICON_B_X, ICON_Y, 1);
+    if (!g->no_walls)
+        fb_frame(ICON_A_X - 2, ICON_Y - 2, ICON_W + 4, ICON_H + 4, COL_HILITE);
+    else
+        fb_frame(ICON_B_X - 2, ICON_Y - 2, ICON_W + 4, ICON_H + 4, COL_HILITE);
+
+    const char *t_mode = g->no_walls ? "MODE: TANPA DINDING" : "MODE: DINDING";
+    fb_text((SCREEN_W - fb_text_width(t_mode, 1)) / 2, 64, t_mode, COL_TEXT);
+
+    const char *t_info = "A/D: PILIH   ENTER: MULAI";
+    fb_text((SCREEN_W - fb_text_width(t_info, 1)) / 2, 73, t_info, COL_TEXT);
+
+    fb_text(20, 84, "SKOR TERTINGGI:", COL_TEXT);
+    fb_number(96, 84, g->high_score, COL_TEXT);
 }
 
 /* ---------- PLAY ---------- */
@@ -130,16 +176,24 @@ static void game_play_update(game_t *g) {
     int newx = (int)g->body_x[0] + g->dx;
     int newy = (int)g->body_y[0] + g->dy;
 
+    /* [PENGEMBANGAN] Langkah 8 - mode tanpa dinding: tembus ke sisi seberang.
+       Mode normal: kena tepi -> ST_CRASH (spark) dulu, baru ke game over. */
     if (newx < 0 || newx >= GRID_W || newy < 0 || newy >= GRID_H) {
-        if (g->no_walls) {                        /* [PENGEMBANGAN] Langkah 8 - tembus ke sisi seberang */
+        if (g->no_walls) {
             newx = (newx + GRID_W) % GRID_W;
             newy = (newy + GRID_H) % GRID_H;
         } else {
-            g->state = ST_GAMEOVER; g->entered = 0; return;
+            g->crash_x = (uint8_t)(newx < 0 ? 0 : (newx >= GRID_W ? GRID_W - 1 : newx));
+            g->crash_y = (uint8_t)(newy < 0 ? 0 : (newy >= GRID_H ? GRID_H - 1 : newy));
+            g->crash_timer = CRASH_FRAMES;
+            g->state = ST_CRASH; g->entered = 0; return;
         }
     }
     if (on_snake(g, (uint8_t)newx, (uint8_t)newy)) {
-        g->state = ST_GAMEOVER; g->entered = 0; return;
+        g->crash_x = (uint8_t)newx;
+        g->crash_y = (uint8_t)newy;
+        g->crash_timer = CRASH_FRAMES;
+        g->state = ST_CRASH; g->entered = 0; return;
     }
 
     uint8_t ate = (newx == g->food_x && newy == g->food_y);
@@ -183,6 +237,21 @@ static void draw_pause(const game_t *g) {
 
 /* ---------- GAME OVER ---------- */
 
+/* [PENGEMBANGAN] - percikan kuning di titik tabrakan, dipegang beberapa frame */
+static void draw_crash(const game_t *g) {
+    int cx = g->crash_x * CELL + CELL / 2;
+    int cy = g->crash_y * CELL + CELL / 2;
+    fb_pixel(cx,     cy,     COL_SPARK);
+    fb_pixel(cx - 3, cy - 3, COL_SPARK);
+    fb_pixel(cx + 3, cy - 3, COL_SPARK);
+    fb_pixel(cx - 3, cy + 3, COL_SPARK);
+    fb_pixel(cx + 3, cy + 3, COL_SPARK);
+    fb_pixel(cx - 4, cy,     COL_SPARK);
+    fb_pixel(cx + 4, cy,     COL_SPARK);
+    fb_pixel(cx,     cy - 4, COL_SPARK);
+    fb_pixel(cx,     cy + 4, COL_SPARK);
+}
+
 static void draw_gameover(const game_t *g) {
     fb_clear(COL_BG);
     fb_text_big(20, 30, "GAME OVER", COL_TEXT, 2);
@@ -204,6 +273,7 @@ static void game_init(game_t *g) {
     g->no_walls = 0;   /* [PENGEMBANGAN] Langkah 8 - default: dinding aktif */
     g->upd_cycles_last = 0;
     g->upd_cycles_max = 0;
+    g->crash_x = 0; g->crash_y = 0; g->crash_timer = 0;
 }
 
 static void game_input(game_t *g) {
@@ -214,9 +284,11 @@ static void game_update(game_t *g) {
     switch (g->state) {
     case ST_MENU:
         if (!g->entered) { draw_menu(g); g->entered = 1; }
-        if (key_pressed(KEY_M)) {                 /* [PENGEMBANGAN] Langkah 8 - ganti mode */
-            g->no_walls = !g->no_walls;
-            draw_menu(g);
+        if (key_pressed(KEY_LEFT) || key_pressed(KEY_A)) {
+            if (g->no_walls) { g->no_walls = 0; draw_menu(g); }   /* [PENGEMBANGAN] Langkah 8 - pilih dinding */
+        }
+        if (key_pressed(KEY_RIGHT) || key_pressed(KEY_D)) {
+            if (!g->no_walls) { g->no_walls = 1; draw_menu(g); }  /* [PENGEMBANGAN] Langkah 8 - pilih tanpa dinding */
         }
         if (key_pressed(KEY_ENTER) || key_pressed(KEY_SPACE)) {
             snake_reset(g);
@@ -239,6 +311,11 @@ static void game_update(game_t *g) {
             g->state = ST_PLAY;
             g->entered = 0;                        /* draw_play_full() gambar ulang semuanya */
         }
+        break;
+    case ST_CRASH:
+        if (!g->entered) { draw_crash(g); g->entered = 1; }
+        if (g->crash_timer > 0) g->crash_timer--;
+        else { g->state = ST_GAMEOVER; g->entered = 0; }
         break;
     case ST_GAMEOVER:
         if (!g->entered) { draw_gameover(g); g->entered = 1; }
