@@ -34,6 +34,11 @@ antarmukanya, dan mengerjakan satu tugas hardware RISC-V.
 | 9 | Analisis lintas ISA (x86/ARM/RISC-V) | — |
 | 10 | Dokumentasi dan video | Yuda Waskito |
 | 11 | Extra feature | Tegar Fasihuddin Antoro |
+| 12 | Interface Snake Game Menu| Muhammad Ilham Wicaksono |
+| 13 | Interface Snake Game mode dinding | Muhammad Ilham Wicaksono |
+| 14 | Interface Snake Game mode tembus | Muhammad Ilham Wicaksono |
+| 15 | Interface Snake Game mode rintangan | Muhammad Ilham Wicaksono |
+
 
 ## Game Snake
 
