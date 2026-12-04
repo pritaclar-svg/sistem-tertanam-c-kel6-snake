@@ -35,6 +35,56 @@ antarmukanya, dan mengerjakan satu tugas hardware RISC-V.
 | 10 | Dokumentasi dan video | Yuda Waskito |
 | 11 | Extra feature | Tegar Fasihuddin Antoro |
 
+## Game Snake
+
+Game ada di `sw/game/game.c`. Jalankan di laptop dengan `make pc APP=game`.
+
+![Menu](docs/ui/menu.png)
+
+### Mode permainan
+
+| Mode | Aturan | Tampilan arena |
+| --- | --- | --- |
+| DINDING | Menabrak tepi arena = game over | Bingkai putih utuh |
+| TEMBUS | Keluar di satu sisi, muncul lagi di sisi seberang | Bingkai abu-abu putus-putus |
+| RINTANGAN | Ada kolom rintangan di tengah. Makan permata biru = pola rintangan berganti dan ular kembali ke titik aman (skor tetap) | Bingkai putih + kolom abu-abu |
+
+Ikon di menu adalah cuplikan arena tiap mode, digambar dengan sprite yang sama dengan saat bermain.
+
+| DINDING | TEMBUS | RINTANGAN |
+| --- | --- | --- |
+| ![Dinding](docs/ui/main_dinding.png) | ![Tembus](docs/ui/main_tembus.png) | ![Rintangan](docs/ui/main_rintangan.png) |
+
+### Kontrol
+
+| Tombol keyboard | Tombol board | Fungsi |
+| --- | --- | --- |
+| A / D atau panah kiri/kanan | btnL / btnR | Pilih mode di menu |
+| Enter / Spasi | btnC | Mulai game, kembali ke menu dari game over |
+| W A S D atau panah | btnU / btnD / btnL / btnR | Gerakkan ular |
+| P | — | Jeda / lanjut |
+| Esc (saat jeda) | — | Keluar ke menu |
+| — | SW0 atas | 7-segment menampilkan siklus terlama `game_update()` (heksa) |
+
+### Antarmuka
+
+- **Menu:** judul, nama dan NIM anggota, pemilih mode dengan ikon, skor tertinggi,
+  dan tulisan "TEKAN ENTER UNTUK MULAI" yang berkedip.
+- **HUD saat bermain:** baris atas berisi SKOR, HI (skor tertinggi), LV (level kecepatan 1–6,
+  naik setiap 5 poin) dan nama mode. Skor juga tampil di 7-segment.
+- **Arena:** 39×27 sel berukuran 4×4 piksel, dikelilingi bingkai 1 piksel yang tidak pernah
+  tertimpa ular. Kepala ular punya mata yang menghadap arah gerak, makanan berupa apel merah.
+- **Tabrakan:** kepala berubah merah dan muncul percikan kuning selama 20 frame.
+- **Jeda dan game over:** kotak dialog di atas papan permainan, jadi posisi terakhir ular tetap
+  terlihat. Game over menampilkan skor, skor tertinggi, dan "REKOR BARU!" bila rekor terpecahkan.
+
+| Jeda | Game over |
+| --- | --- |
+| ![Jeda](docs/ui/jeda.png) | ![Game over](docs/ui/game_over.png) |
+
+Layar hanya digambar ulang di bagian yang berubah (ekor, kepala, angka HUD, teks berkedip),
+bukan `fb_clear()` setiap frame, supaya tidak berkedip dan `game_update()` tetap ringan.
+
 ---
 
 ## 1. Struktur folder
@@ -54,7 +104,8 @@ rv32-game-kit/
 │   ├── hal_pc.c                HAL untuk laptop (SDL2)
 │   ├── demo/                   demo bola memantul + uji keyboard
 │   ├── selftest/               uji instruksi prosesor
-│   └── game/                   KERANGKA GAME — diisi kelompok
+│   └── game/                   game Snake kelompok 6 (game.c)
+├── docs/ui/                    tangkapan layar antarmuka game
 ├── tools/                      bin2vhd.py, ppm2png.py, gen_font.py
 ├── release/                    bitstream & laporan Vivado untuk pengumpulan
 └── Makefile
@@ -187,6 +238,7 @@ Cari komentar `[PENGEMBANGAN]` di kode VHDL:
 | Monitor "No signal" | Periksa kabel VGA; coba monitor lain. |
 | Tombol tidak terbaca di board | Keyboard tidak kompatibel dengan chip USB→PS/2 Basys 3. Lihat angka EVENT di demo: bila tidak berubah saat ditekan, ganti keyboard (keyboard sederhana/lama lebih mudah dikenali). Tombol board tetap bisa dipakai. |
 | `riscv-none-elf-gcc: command not found` | Folder `bin` xPack belum masuk PATH (lihat jobsheet). |
+| `gcc`, `make`, atau `sdl2-config` tidak ditemukan di MSYS2 | Pasang paketnya di terminal MSYS2 UCRT64: `pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-SDL2 make`. |
 | `sdl2-config: command not found` | Windows: gunakan terminal **MSYS2 UCRT64**, bukan MSYS. Linux: `sudo apt install libsdl2-dev`. |
 | Program terlalu besar | Pesan dari linker: kurangi data/array besar. |
 
