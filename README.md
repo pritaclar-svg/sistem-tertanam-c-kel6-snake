@@ -33,11 +33,12 @@ antarmukanya, dan mengerjakan satu tugas hardware RISC-V.
 | 8 | Integrasi di board dan pengukuran sumber daya | Yuda Waskito, Tegar Fasihuddin |
 | 9 | Analisis lintas ISA (x86/ARM/RISC-V) | — |
 | 10 | Dokumentasi dan video | Yuda Waskito |
-| 11 | Extra feature | Tegar Fasihuddin Antoro |
-| 12 | Interface Snake Game Menu| Muhammad Ilham Wicaksono |
-| 13 | Interface Snake Game mode dinding | Muhammad Ilham Wicaksono |
-| 14 | Interface Snake Game mode tembus | Muhammad Ilham Wicaksono |
-| 15 | Interface Snake Game mode rintangan | Muhammad Ilham Wicaksono |
+| 11 | add mode tanpa dinding | Tegar Fasihuddin Antoro |
+| 12 | add mode obstacle | Tegar Fasihuddin Antoro |
+| 13 | Interface Snake Game Menu| Muhammad Ilham Wicaksono |
+| 14 | Interface Snake Game mode dinding | Muhammad Ilham Wicaksono |
+| 15 | Interface Snake Game mode tembus | Muhammad Ilham Wicaksono |
+| 16 | Interface Snake Game mode rintangan | Muhammad Ilham Wicaksono |
 
 
 ## Game Snake
