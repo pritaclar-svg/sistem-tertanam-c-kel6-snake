@@ -14,23 +14,38 @@
 #define COL_WALL   0xFF
 #define COL_TEXT   0xFF
 #define COL_HILITE 0xFC     /* kuning - bingkai ikon mode terpilih */
+#define COL_OBST   0x92     /* [PENGEMBANGAN] abu-abu - rintangan */
+#define COL_SPECIAL 0x03    /* [PENGEMBANGAN] biru - item pengubah rintangan */
 
 #define ICON_W   28
 #define ICON_H   16
 #define ICON_A_X 24
-#define ICON_B_X 108
+#define ICON_B_X 66
+#define ICON_C_X 108        /* [PENGEMBANGAN] ikon mode RINTANGAN */
 #define ICON_Y   46
 #define CRASH_FRAMES 20     /* lama spark sebelum ke layar game over */
 #define COL_SPARK    0xFC   /* kuning */
 
-/* [PENGEMBANGAN] Langkah 8 - gambar ikon mode: kotak dinding (utuh) atau berlubang (tembus),
-   isi mini-ular biar jelas tema "nabrak tembok atau tidak" */
-static void draw_mode_icon(int x, int y, uint8_t nowall) {
+/* [PENGEMBANGAN] Langkah 8 - rintangan di tengah arena (mode RINTANGAN).
+   Diblokir per kolom penuh (bukan per-sel acak) supaya tiap kolom yang tidak
+   terblokir selalu tembus dari atas ke bawah arena -> pola selalu bisa dilewati. */
+#define OBST_X0 14
+#define OBST_Y0 10
+#define OBST_W  12
+#define OBST_H  10
+
+/* [PENGEMBANGAN] Langkah 8 - gambar ikon mode: style 0 dinding (utuh), 1 berlubang (tembus),
+   2 rintangan (kotak kecil di tengah); semua diisi mini-ular biar temanya jelas */
+static void draw_mode_icon(int x, int y, uint8_t style) {
     int my = y + ICON_H / 2 - 1;
     fb_frame(x, y, ICON_W, ICON_H, COL_WALL);
-    if (nowall) {
+    if (style == 1) {
         fb_rect(x,            my, 1, 2, COL_BG);
         fb_rect(x + ICON_W-1, my, 1, 2, COL_BG);
+    } else if (style == 2) {
+        fb_rect(x + ICON_W/2 - 3, y + 3,          2, 2, COL_OBST);
+        fb_rect(x + ICON_W/2 + 1, y + 3,          2, 2, COL_OBST);
+        fb_rect(x + ICON_W/2 - 1, y + ICON_H - 5, 2, 2, COL_OBST);
     }
     for (int i = 0; i < 5; i++)
         fb_rect(x + 3 + i * 5, my, 2, 2, (i == 4) ? COL_HEAD : COL_SNAKE);
@@ -38,6 +53,9 @@ static void draw_mode_icon(int x, int y, uint8_t nowall) {
 
 /* [PENGEMBANGAN] Langkah 8 - tambah ST_PAUSE untuk layar jeda (tombol P) */
 typedef enum { ST_MENU, ST_PLAY, ST_PAUSE, ST_CRASH, ST_GAMEOVER } state_t;
+
+/* [PENGEMBANGAN] Langkah 8 - 3 mode: dinding biasa, tanpa dinding, rintangan */
+typedef enum { MODE_NORMAL, MODE_NOWALL, MODE_OBSTACLE, MODE_COUNT } mode_t;
 
 typedef struct {
     state_t state;
@@ -55,7 +73,10 @@ typedef struct {
     /* [PENGEMBANGAN] Langkah 8 - fitur bonus Snake (Bagian G.2):
        skor tertinggi bertahan selama board menyala (tidak direset tiap game baru) */
     uint8_t high_score;
-    uint8_t no_walls;   /* [PENGEMBANGAN] Langkah 8 - fitur bonus: mode tanpa dinding (tembus ke sisi seberang) */
+
+    uint8_t mode;           /* [PENGEMBANGAN] Langkah 8 - mode_t: dinding / tanpa dinding / rintangan */
+    uint8_t obst_phase;     /* [PENGEMBANGAN] Langkah 8 - pola rintangan aktif, ganti saat makan item khusus */
+    uint8_t spec_x, spec_y; /* [PENGEMBANGAN] Langkah 8 - posisi item pengubah rintangan (mode rintangan) */
 
     /* [PENGEMBANGAN] Langkah 7 - Periferal timer: siklus terpakai game_update() */
     uint32_t upd_cycles_last;  /* siklus pada panggilan game_update() terakhir   */
@@ -73,14 +94,36 @@ static uint8_t on_snake(const game_t *g, uint8_t x, uint8_t y) {
     return 0;
 }
 
+/* [PENGEMBANGAN] Langkah 8 - rintangan hanya aktif di MODE_OBSTACLE, diblokir per kolom
+   (col+phase) % 3 == 0, sehingga 2 dari 3 kolom selalu tembus dari atas ke bawah. */
+static uint8_t is_obstacle(const game_t *g, uint8_t x, uint8_t y) {
+    if (g->mode != MODE_OBSTACLE) return 0;
+    if (x < OBST_X0 || x >= OBST_X0 + OBST_W || y < OBST_Y0 || y >= OBST_Y0 + OBST_H) return 0;
+    uint8_t col = (uint8_t)(x - OBST_X0);
+    return ((col + g->obst_phase) % 3) == 0;
+}
+
 static void spawn_food(game_t *g) {
     uint8_t x, y;
     do {
         x = rand16() % GRID_W;
         y = rand16() % GRID_H;
-    } while (on_snake(g, x, y));
+    } while (on_snake(g, x, y) || is_obstacle(g, x, y) ||
+             (g->mode == MODE_OBSTACLE && x == g->spec_x && y == g->spec_y));
     g->food_x = x;
     g->food_y = y;
+}
+
+/* [PENGEMBANGAN] Langkah 8 - item pengubah rintangan (mode rintangan) */
+static void spawn_special(game_t *g) {
+    uint8_t x, y;
+    do {
+        x = rand16() % GRID_W;
+        y = rand16() % GRID_H;
+    } while (on_snake(g, x, y) || is_obstacle(g, x, y) ||
+             (x == g->food_x && y == g->food_y));
+    g->spec_x = x;
+    g->spec_y = y;
 }
 
 static void draw_cell(uint8_t gx, uint8_t gy, uint8_t color) {
@@ -116,15 +159,17 @@ static void draw_menu(const game_t *g) {
     for (int i = 0; i < 4; i++)
         fb_text((SCREEN_W - fb_text_width(members[i], 1)) / 2, 22 + i * 6, members[i], COL_TEXT);
 
+    /* [PENGEMBANGAN] Langkah 8 - selektor 3 mode ikon, pilih pakai A/D atau panah kiri/kanan */
+    static const int icon_x[MODE_COUNT] = { ICON_A_X, ICON_B_X, ICON_C_X };
     draw_mode_icon(ICON_A_X, ICON_Y, 0);
     draw_mode_icon(ICON_B_X, ICON_Y, 1);
-    if (!g->no_walls)
-        fb_frame(ICON_A_X - 2, ICON_Y - 2, ICON_W + 4, ICON_H + 4, COL_HILITE);
-    else
-        fb_frame(ICON_B_X - 2, ICON_Y - 2, ICON_W + 4, ICON_H + 4, COL_HILITE);
+    draw_mode_icon(ICON_C_X, ICON_Y, 2);
+    fb_frame(icon_x[g->mode] - 2, ICON_Y - 2, ICON_W + 4, ICON_H + 4, COL_HILITE);
 
-    const char *t_mode = g->no_walls ? "MODE: TANPA DINDING" : "MODE: DINDING";
-    fb_text((SCREEN_W - fb_text_width(t_mode, 1)) / 2, 64, t_mode, COL_TEXT);
+    static const char *mode_names[MODE_COUNT] = {
+        "MODE: DINDING", "MODE: TANPA DINDING", "MODE: RINTANGAN"
+    };
+    fb_text((SCREEN_W - fb_text_width(mode_names[g->mode], 1)) / 2, 64, mode_names[g->mode], COL_TEXT);
 
     const char *t_info = "A/D: PILIH   ENTER: MULAI";
     fb_text((SCREEN_W - fb_text_width(t_info, 1)) / 2, 73, t_info, COL_TEXT);
@@ -135,9 +180,10 @@ static void draw_menu(const game_t *g) {
 
 /* ---------- PLAY ---------- */
 
-static void snake_reset(game_t *g) {
+/* [PENGEMBANGAN] Langkah 8 - dipisah dari snake_reset supaya bisa dipanggil ulang
+   tanpa reset skor (dipakai saat makan item khusus di mode rintangan) */
+static void snake_place(game_t *g, uint8_t cx, uint8_t cy) {
     g->len = 3;
-    uint8_t cx = GRID_W / 2, cy = GRID_H / 2;
     for (uint8_t i = 0; i < g->len; i++) {
         g->body_x[i] = cx - i;
         g->body_y[i] = cy;
@@ -145,13 +191,31 @@ static void snake_reset(game_t *g) {
     g->dx = 1; g->dy = 0;
     g->next_dx = 1; g->next_dy = 0;
     g->move_timer = 0;
+}
+
+static void snake_reset(game_t *g) {
     g->score1 = 0;
-    spawn_food(g);
+    if (g->mode == MODE_OBSTACLE) {
+        /* [PENGEMBANGAN] Langkah 8 - mode rintangan: pola baru + titik aman di luar kotak rintangan */
+        g->obst_phase = (uint8_t)(rand16() % 3);
+        snake_place(g, 6, GRID_H / 2);
+        spawn_special(g);
+        spawn_food(g);
+    } else {
+        snake_place(g, GRID_W / 2, GRID_H / 2);
+        spawn_food(g);
+    }
 }
 
 static void draw_play_full(const game_t *g) {
     fb_clear(COL_BG);
     fb_frame(0, 0, GRID_W * CELL, GRID_H * CELL, COL_WALL);
+    if (g->mode == MODE_OBSTACLE) {   /* [PENGEMBANGAN] Langkah 8 */
+        for (uint8_t y = OBST_Y0; y < OBST_Y0 + OBST_H; y++)
+            for (uint8_t x = OBST_X0; x < OBST_X0 + OBST_W; x++)
+                if (is_obstacle(g, x, y)) draw_cell(x, y, COL_OBST);
+        draw_cell(g->spec_x, g->spec_y, COL_SPECIAL);
+    }
     for (uint8_t i = 0; i < g->len; i++)
         draw_cell(g->body_x[i], g->body_y[i], (i == 0) ? COL_HEAD : COL_SNAKE);
     draw_cell(g->food_x, g->food_y, COL_FOOD);
@@ -177,9 +241,9 @@ static void game_play_update(game_t *g) {
     int newy = (int)g->body_y[0] + g->dy;
 
     /* [PENGEMBANGAN] Langkah 8 - mode tanpa dinding: tembus ke sisi seberang.
-       Mode normal: kena tepi -> ST_CRASH (spark) dulu, baru ke game over. */
+       Mode normal/rintangan: kena tepi -> ST_CRASH (spark) dulu, baru ke game over. */
     if (newx < 0 || newx >= GRID_W || newy < 0 || newy >= GRID_H) {
-        if (g->no_walls) {
+        if (g->mode == MODE_NOWALL) {
             newx = (newx + GRID_W) % GRID_W;
             newy = (newy + GRID_H) % GRID_H;
         } else {
@@ -189,7 +253,8 @@ static void game_play_update(game_t *g) {
             g->state = ST_CRASH; g->entered = 0; return;
         }
     }
-    if (on_snake(g, (uint8_t)newx, (uint8_t)newy)) {
+    if (on_snake(g, (uint8_t)newx, (uint8_t)newy) ||
+        is_obstacle(g, (uint8_t)newx, (uint8_t)newy)) {   /* [PENGEMBANGAN] Langkah 8 - tabrak rintangan */
         g->crash_x = (uint8_t)newx;
         g->crash_y = (uint8_t)newy;
         g->crash_timer = CRASH_FRAMES;
@@ -197,6 +262,7 @@ static void game_play_update(game_t *g) {
     }
 
     uint8_t ate = (newx == g->food_x && newy == g->food_y);
+    uint8_t ate_special = (g->mode == MODE_OBSTACLE && newx == g->spec_x && newy == g->spec_y); /* [PENGEMBANGAN] Langkah 8 */
     uint8_t old_tail_x = g->body_x[g->len - 1];
     uint8_t old_tail_y = g->body_y[g->len - 1];
 
@@ -220,6 +286,16 @@ static void game_play_update(game_t *g) {
         score_show(g->score1, 0);
         spawn_food(g);
         draw_cell(g->food_x, g->food_y, COL_FOOD);
+    }
+
+    /* [PENGEMBANGAN] Langkah 8 - fitur bonus mode rintangan: makan item khusus ->
+       pola rintangan ganti, tubuh ular reset ke titik aman, skor TIDAK direset */
+    if (ate_special) {
+        g->obst_phase = (uint8_t)(rand16() % 3);
+        snake_place(g, 6, GRID_H / 2);
+        spawn_special(g);
+        spawn_food(g);
+        draw_play_full(g);
     }
 }
 
@@ -270,7 +346,9 @@ static void game_init(game_t *g) {
     g->score2 = 0;
     g->entered = 0;
     g->high_score = 0;   /* [PENGEMBANGAN] Langkah 8 - reset sekali saat boot saja */
-    g->no_walls = 0;   /* [PENGEMBANGAN] Langkah 8 - default: dinding aktif */
+    g->mode = MODE_NORMAL;   /* [PENGEMBANGAN] Langkah 8 - default: dinding aktif */
+    g->obst_phase = 0;
+    g->spec_x = 0; g->spec_y = 0;
     g->upd_cycles_last = 0;
     g->upd_cycles_max = 0;
     g->crash_x = 0; g->crash_y = 0; g->crash_timer = 0;
@@ -285,10 +363,10 @@ static void game_update(game_t *g) {
     case ST_MENU:
         if (!g->entered) { draw_menu(g); g->entered = 1; }
         if (key_pressed(KEY_LEFT) || key_pressed(KEY_A)) {
-            if (g->no_walls) { g->no_walls = 0; draw_menu(g); }   /* [PENGEMBANGAN] Langkah 8 - pilih dinding */
+            if (g->mode > 0) { g->mode--; draw_menu(g); }   /* [PENGEMBANGAN] Langkah 8 - geser ke mode sebelumnya */
         }
         if (key_pressed(KEY_RIGHT) || key_pressed(KEY_D)) {
-            if (!g->no_walls) { g->no_walls = 1; draw_menu(g); }  /* [PENGEMBANGAN] Langkah 8 - pilih tanpa dinding */
+            if (g->mode < MODE_COUNT - 1) { g->mode++; draw_menu(g); }  /* [PENGEMBANGAN] Langkah 8 - geser ke mode berikutnya */
         }
         if (key_pressed(KEY_ENTER) || key_pressed(KEY_SPACE)) {
             snake_reset(g);
