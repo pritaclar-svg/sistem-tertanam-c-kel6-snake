@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Fri Dec  4 10:38:11 2026
+| Date         : Fri Dec  4 11:12:12 2026
 | Host         : Leptop-Tegar running 64-bit major release  (build 9200)
 | Command      : report_utilization -file D:/pakhir/sistem-tertanam-c-kel6-snake/release/utilization.txt
 | Design       : top_basys3
