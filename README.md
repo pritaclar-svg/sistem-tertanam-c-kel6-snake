@@ -31,7 +31,7 @@ antarmukanya, dan mengerjakan satu tugas hardware RISC-V.
 | 6 | Merancang dan menulis game (sw/game/game.c) | Tegar Fasihuddin Antoro |
 | 7 | Tugas hardware RISC-V | Yuda Waskito |
 | 8 | Integrasi di board dan pengukuran sumber daya | Yuda Waskito, Tegar Fasihuddin |
-| 9 | Analisis lintas ISA (x86/ARM/RISC-V) | — |
+| 9 | Analisis lintas ISA (x86/ARM/RISC-V) | Tegar Fasihuddin Antoro |
 | 10 | Dokumentasi dan video | Yuda Waskito |
 | 11 | add mode tanpa dinding | Tegar Fasihuddin Antoro |
 | 12 | add mode obstacle | Tegar Fasihuddin Antoro |
