@@ -1,0 +1,198 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 C:\msys64\tmp\ccktVEif.o
+ .data          0x00000000        0x0 C:\msys64\tmp\ccktVEif.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\ccktVEif.o
+ .text          0x00000000        0x0 C:\msys64\tmp\cc5XfcS3.o
+ .data          0x00000000        0x0 C:\msys64\tmp\cc5XfcS3.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\cc5XfcS3.o
+ .text          0x00000000        0x0 C:\msys64\tmp\ccci1IJ0.o
+ .data          0x00000000        0x0 C:\msys64\tmp\ccci1IJ0.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\ccci1IJ0.o
+ .text.fb_pixel
+                0x00000000       0x34 C:\msys64\tmp\ccci1IJ0.o
+ .text.fb_get   0x00000000       0x4c C:\msys64\tmp\ccci1IJ0.o
+ .text.fb_sprite
+                0x00000000       0x88 C:\msys64\tmp\ccci1IJ0.o
+ .text          0x00000000        0x0 C:\msys64\tmp\ccDEmCk8.o
+ .data          0x00000000        0x0 C:\msys64\tmp\ccDEmCk8.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\ccDEmCk8.o
+ .text.memset   0x00000000       0x20 C:\msys64\tmp\ccDEmCk8.o
+ .text.memcpy   0x00000000       0x24 C:\msys64\tmp\ccDEmCk8.o
+ .text.memmove  0x00000000       0x4c C:\msys64\tmp\ccDEmCk8.o
+ .text.memcmp   0x00000000       0x34 C:\msys64\tmp\ccDEmCk8.o
+ .text          0x00000000        0x0 C:\msys64\tmp\ccZFCT6b.o
+ .data          0x00000000        0x0 C:\msys64\tmp\ccZFCT6b.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\ccZFCT6b.o
+ .text.sw_read  0x00000000       0x14 C:\msys64\tmp\ccZFCT6b.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x00000000         0x00008000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD C:\msys64\tmp\ccktVEif.o
+LOAD C:\msys64\tmp\cc5XfcS3.o
+LOAD C:\msys64\tmp\ccci1IJ0.o
+LOAD C:\msys64\tmp\ccDEmCk8.o
+LOAD C:\msys64\tmp\ccZFCT6b.o
+
+.text           0x00000000      0xe90
+ *(.text.start)
+ .text.start    0x00000000       0x34 C:\msys64\tmp\ccktVEif.o
+                0x00000000                _start
+ *(.text .text.*)
+ .text.startup.main
+                0x00000034      0x4c8 C:\msys64\tmp\cc5XfcS3.o
+                0x00000034                main
+ .text.fb_clear
+                0x000004fc       0x34 C:\msys64\tmp\ccci1IJ0.o
+                0x000004fc                fb_clear
+ .text.fb_rect  0x00000530       0xbc C:\msys64\tmp\ccci1IJ0.o
+                0x00000530                fb_rect
+ .text.fb_frame
+                0x000005ec       0xa4 C:\msys64\tmp\ccci1IJ0.o
+                0x000005ec                fb_frame
+ .text.fb_text_big
+                0x00000690      0x210 C:\msys64\tmp\ccci1IJ0.o
+                0x00000690                fb_text_big
+ .text.fb_text  0x000008a0        0x8 C:\msys64\tmp\ccci1IJ0.o
+                0x000008a0                fb_text
+ .text.fb_text_width
+                0x000008a8       0x44 C:\msys64\tmp\ccci1IJ0.o
+                0x000008a8                fb_text_width
+ .text.fb_number
+                0x000008ec       0xf8 C:\msys64\tmp\ccci1IJ0.o
+                0x000008ec                fb_number
+ .text.fb_hex   0x000009e4       0x74 C:\msys64\tmp\ccci1IJ0.o
+                0x000009e4                fb_hex
+ .text.key_down
+                0x00000a58       0x20 C:\msys64\tmp\ccci1IJ0.o
+                0x00000a58                key_down
+ .text.key_pressed
+                0x00000a78       0x38 C:\msys64\tmp\ccci1IJ0.o
+                0x00000a78                key_pressed
+ .text.hal_merge_buttons
+                0x00000ab0       0x6c C:\msys64\tmp\ccci1IJ0.o
+                0x00000ab0                hal_merge_buttons
+ .text.score_show
+                0x00000b1c       0xac C:\msys64\tmp\ccci1IJ0.o
+                0x00000b1c                score_show
+ .text.__mulsi3
+                0x00000bc8       0x30 C:\msys64\tmp\ccDEmCk8.o
+                0x00000bc8                __mulsi3
+ .text.__udivsi3
+                0x00000bf8       0x50 C:\msys64\tmp\ccDEmCk8.o
+                0x00000bf8                __udivsi3
+ .text.__umodsi3
+                0x00000c48       0x3c C:\msys64\tmp\ccDEmCk8.o
+                0x00000c48                __umodsi3
+ .text.__divsi3
+                0x00000c84       0x74 C:\msys64\tmp\ccDEmCk8.o
+                0x00000c84                __divsi3
+ .text.__modsi3
+                0x00000cf8       0x74 C:\msys64\tmp\ccDEmCk8.o
+                0x00000cf8                __modsi3
+ .text.hal_init
+                0x00000d6c       0x50 C:\msys64\tmp\ccZFCT6b.o
+                0x00000d6c                hal_init
+ .text.wait_vsync
+                0x00000dbc       0x68 C:\msys64\tmp\ccZFCT6b.o
+                0x00000dbc                wait_vsync
+ .text.frame_count
+                0x00000e24        0xc C:\msys64\tmp\ccZFCT6b.o
+                0x00000e24                frame_count
+ .text.rand16   0x00000e30       0x3c C:\msys64\tmp\ccZFCT6b.o
+                0x00000e30                rand16
+ .text.key_last_event
+                0x00000e6c        0xc C:\msys64\tmp\ccZFCT6b.o
+                0x00000e6c                key_last_event
+ .text.seg7_hex
+                0x00000e78        0xc C:\msys64\tmp\ccZFCT6b.o
+                0x00000e78                seg7_hex
+ .text.led_set  0x00000e84        0xc C:\msys64\tmp\ccZFCT6b.o
+                0x00000e84                led_set
+
+.rodata         0x00000e90      0x1b8
+ *(.rodata .rodata.* .srodata .srodata.*)
+ .rodata.main.str1.4
+                0x00000e90       0xa9 C:\msys64\tmp\cc5XfcS3.o
+                                 0x4a (size before relaxing)
+ .rodata.str1.4
+                0x00000f39        0x0 C:\msys64\tmp\cc5XfcS3.o
+                                 0x5d (size before relaxing)
+ *fill*         0x00000f39        0x3 
+ .rodata.names  0x00000f3c       0x80 C:\msys64\tmp\cc5XfcS3.o
+ .srodata.map.0
+                0x00000fbc        0x5 C:\msys64\tmp\ccci1IJ0.o
+ *fill*         0x00000fc1        0x3 
+ .rodata.font3x5
+                0x00000fc4       0x80 C:\msys64\tmp\ccci1IJ0.o
+ .srodata.hal_fb
+                0x00001044        0x4 C:\msys64\tmp\ccZFCT6b.o
+                0x00001044                hal_fb
+
+.rela.dyn       0x00001048        0x0
+ .rela.text.start
+                0x00001048        0x0 C:\msys64\tmp\ccktVEif.o
+
+.data           0x00001048        0x4
+ *(.data .data.*)
+                0x00001848                        __global_pointer$ = (. + 0x800)
+ *(.sdata .sdata.*)
+ .sdata.rng_state
+                0x00001048        0x4 C:\msys64\tmp\ccZFCT6b.o
+
+.bss            0x0000104c       0x40
+                0x0000104c                        __bss_start = .
+ *(.sbss .sbss.* .bss .bss.* COMMON)
+ .bss.hal_keys_prev
+                0x0000104c       0x20 C:\msys64\tmp\ccci1IJ0.o
+                0x0000104c                hal_keys_prev
+ .bss.hal_keys_now
+                0x0000106c       0x20 C:\msys64\tmp\ccci1IJ0.o
+                0x0000106c                hal_keys_now
+                0x0000108c                        . = ALIGN (0x4)
+                0x0000108c                        __bss_end = .
+                0x00008000                        __stack_top = (ORIGIN (RAM) + LENGTH (RAM))
+                0x00001000                        __stack_size_min = 0x1000
+                0x00000001                        ASSERT (((__bss_end + __stack_size_min) <= __stack_top), Program terlalu besar: sisa untuk stack kurang dari 4 KB)
+OUTPUT(build/demo.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x1c
+ .riscv.attributes
+                0x00000000       0x1a C:\msys64\tmp\ccktVEif.o
+ .riscv.attributes
+                0x0000001a       0x1c C:\msys64\tmp\cc5XfcS3.o
+ .riscv.attributes
+                0x00000036       0x1c C:\msys64\tmp\ccci1IJ0.o
+ .riscv.attributes
+                0x00000052       0x1c C:\msys64\tmp\ccDEmCk8.o
+ .riscv.attributes
+                0x0000006e       0x1c C:\msys64\tmp\ccZFCT6b.o
+
+.comment        0x00000000       0x33
+ .comment       0x00000000       0x33 C:\msys64\tmp\cc5XfcS3.o
+                                 0x34 (size before relaxing)
+ .comment       0x00000033        0x0 C:\msys64\tmp\ccci1IJ0.o
+                                 0x34 (size before relaxing)
+ .comment       0x00000033        0x0 C:\msys64\tmp\ccDEmCk8.o
+                                 0x34 (size before relaxing)
+ .comment       0x00000033        0x0 C:\msys64\tmp\ccZFCT6b.o
+                                 0x34 (size before relaxing)
+
+.note.GNU-stack
+                0x00000000        0x0
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\cc5XfcS3.o
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\ccci1IJ0.o
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\ccDEmCk8.o
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\ccZFCT6b.o

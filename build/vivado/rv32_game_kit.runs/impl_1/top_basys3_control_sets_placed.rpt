@@ -1,0 +1,96 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Fri Dec  4 11:06:55 2026
+| Host         : Leptop-Tegar running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file top_basys3_control_sets_placed.rpt
+| Design       : top_basys3
+| Device       : xc7a35t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    18 |
+|    Minimum number of control sets                        |    18 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    62 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    18 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |     3 |
+| >= 6 to < 8        |     0 |
+| >= 8 to < 10       |     1 |
+| >= 10 to < 12      |     3 |
+| >= 12 to < 14      |     1 |
+| >= 14 to < 16      |     0 |
+| >= 16              |     9 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |             153 |           62 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |             287 |          107 |
+| Yes          | No                    | No                     |              22 |            5 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |             188 |           78 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++--------------+------------------------------------------+---------------------------------+------------------+----------------+--------------+
+| Clock Signal |               Enable Signal              |         Set/Reset Signal        | Slice Load Count | Bel Load Count | Bels / Slice |
++--------------+------------------------------------------+---------------------------------+------------------+----------------+--------------+
+|  clk25       | u_soc/u_core/FSM_onehot_state[3]_i_1_n_0 | rst                             |                1 |              1 |         1.00 |
+|  clk25       | u_soc/u_ps2/clk_sync[2]_i_1_n_0          |                                 |                1 |              4 |         4.00 |
+|  clk25       | u_soc/u_ps2/clk_sync[2]_i_1_n_0          | u_soc/u_ps2/filt_cnt[3]_i_1_n_0 |                1 |              4 |         4.00 |
+|  clk25       | u_soc/u_ps2/valid1                       | u_soc/u_ps2/bitcnt[3]_i_1_n_0   |                1 |              4 |         4.00 |
+|  clk25       | u_soc/u_ps2/code[7]_i_1_n_0              |                                 |                2 |              8 |         4.00 |
+|  clk25       |                                          | u_soc/u_vga/hc[9]_i_1_n_0       |                3 |             10 |         3.33 |
+|  clk25       | u_soc/u_ps2/shreg[0]                     |                                 |                2 |             10 |         5.00 |
+|  clk25       | u_soc/u_vga/vc[0]                        | rst                             |                3 |             10 |         3.33 |
+|  clk25       |                                          | u_soc/u_vga/de1                 |                5 |             12 |         2.40 |
+|  clk25       | u_soc/u_main/E[0]                        | rst                             |                5 |             16 |         3.20 |
+|  clk25       | u_soc/u_ps2/sel                          | u_soc/u_ps2/idle_cnt[0]_i_1_n_0 |                4 |             16 |         4.00 |
+|  clk25       | u_soc/u_main/led_reg[15]_i_4_0[0]        | rst                             |               17 |             31 |         1.82 |
+|  clk25       | u_soc/u_main/FSM_onehot_state_reg[0][0]  | rst                             |               24 |             32 |         1.33 |
+|  clk25       | u_soc/u_vga/frame_tick                   | rst                             |                8 |             32 |         4.00 |
+|  clk25       | u_soc/u_ps2/evt[0]                       | rst                             |               14 |             42 |         3.00 |
+|  clk25       | u_soc/u_main/p_0_in                      |                                 |               11 |             88 |         8.00 |
+|  clk25       |                                          |                                 |               62 |            153 |         2.47 |
+|  clk25       |                                          | rst                             |               99 |            265 |         2.68 |
++--------------+------------------------------------------+---------------------------------+------------------+----------------+--------------+
+
+

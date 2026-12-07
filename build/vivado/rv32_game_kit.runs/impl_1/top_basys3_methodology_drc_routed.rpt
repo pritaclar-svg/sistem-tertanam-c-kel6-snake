@@ -1,0 +1,598 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Fri Dec  4 11:11:12 2026
+| Host         : Leptop-Tegar running 64-bit major release  (build 9200)
+| Command      : report_methodology -file top_basys3_methodology_drc_routed.rpt -pb top_basys3_methodology_drc_routed.pb -rpx top_basys3_methodology_drc_routed.rpx
+| Design       : top_basys3
+| Device       : xc7a35tcpg236-1
+| Speed File   : -1
+| Design State : Fully Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: design_1
+      Design limits: <entire design considered>
+             Max checks: <unlimited>
+             Checks found: 112
++-----------+----------+--------------------------------------------+--------+
+| Rule      | Severity | Description                                | Checks |
++-----------+----------+--------------------------------------------+--------+
+| SYNTH-6   | Warning  | Timing of a RAM block might be sub-optimal | 16     |
+| SYNTH-10  | Warning  | Wide multiplier                            | 12     |
+| SYNTH-15  | Warning  | Byte wide write enable not inferred        | 16     |
+| TIMING-16 | Warning  | Large setup violation                      | 68     |
++-----------+----------+--------------------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+SYNTH-6#1 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_fb/ram_reg_0_0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#2 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_fb/ram_reg_0_1, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#3 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_fb/ram_reg_1_0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#4 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_fb/ram_reg_1_1, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#5 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_fb/ram_reg_2_0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#6 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_fb/ram_reg_2_1, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#7 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_fb/ram_reg_3_0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#8 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_fb/ram_reg_3_1, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#9 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_main/ram_reg_0_0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#10 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_main/ram_reg_0_1, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#11 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_main/ram_reg_1_0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#12 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_main/ram_reg_1_1, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#13 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_main/ram_reg_2_0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#14 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_main/ram_reg_2_1, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#15 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_main/ram_reg_3_0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#16 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance u_soc/u_main/ram_reg_3_1, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-10#1 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0 of size 15x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#2 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0__0 of size 15x15, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#3 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0__1 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#4 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0__10 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#5 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0__2 of size 18x15, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#6 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0__3 of size 15x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#7 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0__4 of size 15x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#8 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0__5 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#9 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0__6 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#10 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0__7 of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#11 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0__8 of size 16x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#12 Warning
+Wide multiplier  
+Detected multiplier at u_soc/u_core/u_alu/result0__9 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-15#1 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_fb/ram_reg_0_0 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#2 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_fb/ram_reg_0_1 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#3 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_fb/ram_reg_1_0 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#4 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_fb/ram_reg_1_1 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#5 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_fb/ram_reg_2_0 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#6 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_fb/ram_reg_2_1 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#7 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_fb/ram_reg_3_0 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#8 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_fb/ram_reg_3_1 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#9 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_main/ram_reg_0_0 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#10 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_main/ram_reg_0_1 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#11 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_main/ram_reg_1_0 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#12 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_main/ram_reg_1_1 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#13 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_main/ram_reg_2_0 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#14 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_main/ram_reg_2_1 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#15 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_main/ram_reg_3_0 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+SYNTH-15#16 Warning
+Byte wide write enable not inferred  
+Byte wide write enable (BWWE) is not inferred for Block RAM u_soc/u_main/ram_reg_3_1 because address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired..
+Related violations: <none>
+
+TIMING-16#1 Warning
+Large setup violation  
+There is a large setup violation of -60.496 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_0_5/RAMA/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#2 Warning
+Large setup violation  
+There is a large setup violation of -60.770 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_0_5/RAMA/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#3 Warning
+Large setup violation  
+There is a large setup violation of -62.384 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_12_17/RAMC_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#4 Warning
+Large setup violation  
+There is a large setup violation of -62.460 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_18_23/RAMA/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#5 Warning
+Large setup violation  
+There is a large setup violation of -62.470 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_18_23/RAMA/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#6 Warning
+Large setup violation  
+There is a large setup violation of -62.578 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_6_11/RAMC/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#7 Warning
+Large setup violation  
+There is a large setup violation of -62.612 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_12_17/RAMC_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#8 Warning
+Large setup violation  
+There is a large setup violation of -62.639 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_6_11/RAMC_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#9 Warning
+Large setup violation  
+There is a large setup violation of -62.648 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_18_23/RAMC/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#10 Warning
+Large setup violation  
+There is a large setup violation of -62.842 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_0_5/RAMA_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#11 Warning
+Large setup violation  
+There is a large setup violation of -62.845 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_18_23/RAMA_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#12 Warning
+Large setup violation  
+There is a large setup violation of -62.865 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_12_17/RAMB/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#13 Warning
+Large setup violation  
+There is a large setup violation of -62.871 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_18_23/RAMA_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#14 Warning
+Large setup violation  
+There is a large setup violation of -62.888 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_6_11/RAMC_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#15 Warning
+Large setup violation  
+There is a large setup violation of -62.909 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_24_29/RAMB/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#16 Warning
+Large setup violation  
+There is a large setup violation of -62.920 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_18_23/RAMC/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#17 Warning
+Large setup violation  
+There is a large setup violation of -62.929 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_0_5/RAMC/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#18 Warning
+Large setup violation  
+There is a large setup violation of -62.930 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_0_5/RAMB/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#19 Warning
+Large setup violation  
+There is a large setup violation of -62.963 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_24_29/RAMC_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#20 Warning
+Large setup violation  
+There is a large setup violation of -62.979 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_18_23/RAMB/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#21 Warning
+Large setup violation  
+There is a large setup violation of -62.995 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_12_17/RAMB_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#22 Warning
+Large setup violation  
+There is a large setup violation of -63.010 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_24_29/RAMB_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#23 Warning
+Large setup violation  
+There is a large setup violation of -63.025 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_0_5/RAMA_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#24 Warning
+Large setup violation  
+There is a large setup violation of -63.032 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_6_11/RAMC/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#25 Warning
+Large setup violation  
+There is a large setup violation of -63.067 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_18_23/RAMB_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#26 Warning
+Large setup violation  
+There is a large setup violation of -63.069 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_24_29/RAMA_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#27 Warning
+Large setup violation  
+There is a large setup violation of -63.073 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_0_5/RAMC/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#28 Warning
+Large setup violation  
+There is a large setup violation of -63.073 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_6_11/RAMB_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#29 Warning
+Large setup violation  
+There is a large setup violation of -63.078 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_24_29/RAMA_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#30 Warning
+Large setup violation  
+There is a large setup violation of -63.109 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_6_11/RAMB/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#31 Warning
+Large setup violation  
+There is a large setup violation of -63.115 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_0_5/RAMB_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#32 Warning
+Large setup violation  
+There is a large setup violation of -63.117 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_6_11/RAMB_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#33 Warning
+Large setup violation  
+There is a large setup violation of -63.132 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_18_23/RAMB_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#34 Warning
+Large setup violation  
+There is a large setup violation of -63.147 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_12_17/RAMB_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#35 Warning
+Large setup violation  
+There is a large setup violation of -63.148 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_12_17/RAMC/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#36 Warning
+Large setup violation  
+There is a large setup violation of -63.167 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_18_23/RAMC_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#37 Warning
+Large setup violation  
+There is a large setup violation of -63.194 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_0_5/RAMC_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#38 Warning
+Large setup violation  
+There is a large setup violation of -63.221 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_0_5/RAMB/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#39 Warning
+Large setup violation  
+There is a large setup violation of -63.226 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_24_29/RAMC_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#40 Warning
+Large setup violation  
+There is a large setup violation of -63.237 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_6_11/RAMA/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#41 Warning
+Large setup violation  
+There is a large setup violation of -63.263 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_12_17/RAMC/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#42 Warning
+Large setup violation  
+There is a large setup violation of -63.280 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_24_29/RAMA/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#43 Warning
+Large setup violation  
+There is a large setup violation of -63.292 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_0_5/RAMB_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#44 Warning
+Large setup violation  
+There is a large setup violation of -63.307 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_30_31/DP/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#45 Warning
+Large setup violation  
+There is a large setup violation of -63.309 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_24_29/RAMB_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#46 Warning
+Large setup violation  
+There is a large setup violation of -63.314 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_24_29/RAMA/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#47 Warning
+Large setup violation  
+There is a large setup violation of -63.327 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_18_23/RAMB/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#48 Warning
+Large setup violation  
+There is a large setup violation of -63.330 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_6_11/RAMA/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#49 Warning
+Large setup violation  
+There is a large setup violation of -63.332 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_24_29/RAMB/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#50 Warning
+Large setup violation  
+There is a large setup violation of -63.337 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_12_17/RAMB/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#51 Warning
+Large setup violation  
+There is a large setup violation of -63.345 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_30_31/SP/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#52 Warning
+Large setup violation  
+There is a large setup violation of -63.364 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_6_11/RAMB/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#53 Warning
+Large setup violation  
+There is a large setup violation of -63.366 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_18_23/RAMC_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#54 Warning
+Large setup violation  
+There is a large setup violation of -63.367 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_24_29/RAMC/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#55 Warning
+Large setup violation  
+There is a large setup violation of -63.433 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_30_31/SP/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#56 Warning
+Large setup violation  
+There is a large setup violation of -63.440 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_0_5/RAMC_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#57 Warning
+Large setup violation  
+There is a large setup violation of -63.440 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_12_17/RAMA/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#58 Warning
+Large setup violation  
+There is a large setup violation of -63.499 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_12_17/RAMA/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#59 Warning
+Large setup violation  
+There is a large setup violation of -63.517 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_12_17/RAMA_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#60 Warning
+Large setup violation  
+There is a large setup violation of -63.636 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_12_17/RAMA_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#61 Warning
+Large setup violation  
+There is a large setup violation of -63.641 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_24_29/RAMC/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#62 Warning
+Large setup violation  
+There is a large setup violation of -63.655 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_30_31/DP/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#63 Warning
+Large setup violation  
+There is a large setup violation of -63.708 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_30_31__0/SP/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#64 Warning
+Large setup violation  
+There is a large setup violation of -63.711 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_30_31__0/SP/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#65 Warning
+Large setup violation  
+There is a large setup violation of -63.741 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_30_31__0/DP/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#66 Warning
+Large setup violation  
+There is a large setup violation of -63.813 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_6_11/RAMA_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#67 Warning
+Large setup violation  
+There is a large setup violation of -63.933 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r2_0_31_6_11/RAMA_D1/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#68 Warning
+Large setup violation  
+There is a large setup violation of -63.935 ns between u_soc/u_main/ram_reg_2_1/CLKBWRCLK (clocked by clk25_unbuf) and u_soc/u_core/u_rf/regs_reg_r1_0_31_30_31__0/DP/I (clocked by clk25_unbuf). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+

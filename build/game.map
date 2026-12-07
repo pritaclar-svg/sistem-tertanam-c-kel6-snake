@@ -1,0 +1,235 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 C:\msys64\tmp\ccWhKTRN.o
+ .data          0x00000000        0x0 C:\msys64\tmp\ccWhKTRN.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\ccWhKTRN.o
+ .text          0x00000000        0x0 C:\msys64\tmp\ccBQaSSz.o
+ .data          0x00000000        0x0 C:\msys64\tmp\ccBQaSSz.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\ccBQaSSz.o
+ .text          0x00000000        0x0 C:\msys64\tmp\cciC7n6E.o
+ .data          0x00000000        0x0 C:\msys64\tmp\cciC7n6E.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\cciC7n6E.o
+ .text.fb_get   0x00000000       0x4c C:\msys64\tmp\cciC7n6E.o
+ .text.fb_hex   0x00000000       0x78 C:\msys64\tmp\cciC7n6E.o
+ .text          0x00000000        0x0 C:\msys64\tmp\ccQw7rsN.o
+ .data          0x00000000        0x0 C:\msys64\tmp\ccQw7rsN.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\ccQw7rsN.o
+ .text.memset   0x00000000       0x20 C:\msys64\tmp\ccQw7rsN.o
+ .text.memcpy   0x00000000       0x24 C:\msys64\tmp\ccQw7rsN.o
+ .text.memmove  0x00000000       0x4c C:\msys64\tmp\ccQw7rsN.o
+ .text.memcmp   0x00000000       0x34 C:\msys64\tmp\ccQw7rsN.o
+ .text          0x00000000        0x0 C:\msys64\tmp\ccwXrpb2.o
+ .data          0x00000000        0x0 C:\msys64\tmp\ccwXrpb2.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\ccwXrpb2.o
+ .text.key_last_event
+                0x00000000        0xc C:\msys64\tmp\ccwXrpb2.o
+ .text.led_set  0x00000000        0xc C:\msys64\tmp\ccwXrpb2.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x00000000         0x00008000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD C:\msys64\tmp\ccWhKTRN.o
+LOAD C:\msys64\tmp\ccBQaSSz.o
+LOAD C:\msys64\tmp\cciC7n6E.o
+LOAD C:\msys64\tmp\ccQw7rsN.o
+LOAD C:\msys64\tmp\ccwXrpb2.o
+
+.text           0x00000000     0x25ac
+ *(.text.start)
+ .text.start    0x00000000       0x34 C:\msys64\tmp\ccWhKTRN.o
+                0x00000000                _start
+ *(.text .text.*)
+ .text.spr_block
+                0x00000034       0x68 C:\msys64\tmp\ccBQaSSz.o
+ .text.spr_head
+                0x0000009c       0xa4 C:\msys64\tmp\ccBQaSSz.o
+ .text.blink_center
+                0x00000140       0xdc C:\msys64\tmp\ccBQaSSz.o
+ .text.draw_hud_values.constprop.0
+                0x0000021c       0xd0 C:\msys64\tmp\ccBQaSSz.o
+ .text.fb_frame_dashed.constprop.0
+                0x000002ec       0xd0 C:\msys64\tmp\ccBQaSSz.o
+ .text.spawn_special.constprop.0
+                0x000003bc      0x110 C:\msys64\tmp\ccBQaSSz.o
+ .text.spawn_food.constprop.0
+                0x000004cc      0x114 C:\msys64\tmp\ccBQaSSz.o
+ .text.spr_apple
+                0x000005e0       0x68 C:\msys64\tmp\ccBQaSSz.o
+ .text.draw_play_full.constprop.0
+                0x00000648      0x308 C:\msys64\tmp\ccBQaSSz.o
+ .text.draw_menu_modes.constprop.0
+                0x00000950      0x460 C:\msys64\tmp\ccBQaSSz.o
+ .text.startup.main
+                0x00000db0      0xe24 C:\msys64\tmp\ccBQaSSz.o
+                0x00000db0                main
+ .text.fb_clear
+                0x00001bd4       0x34 C:\msys64\tmp\cciC7n6E.o
+                0x00001bd4                fb_clear
+ .text.fb_pixel
+                0x00001c08       0x34 C:\msys64\tmp\cciC7n6E.o
+                0x00001c08                fb_pixel
+ .text.fb_rect  0x00001c3c       0xbc C:\msys64\tmp\cciC7n6E.o
+                0x00001c3c                fb_rect
+ .text.fb_frame
+                0x00001cf8       0xa4 C:\msys64\tmp\cciC7n6E.o
+                0x00001cf8                fb_frame
+ .text.fb_sprite
+                0x00001d9c       0x88 C:\msys64\tmp\cciC7n6E.o
+                0x00001d9c                fb_sprite
+ .text.fb_text_big
+                0x00001e24      0x210 C:\msys64\tmp\cciC7n6E.o
+                0x00001e24                fb_text_big
+ .text.fb_text  0x00002034        0x8 C:\msys64\tmp\cciC7n6E.o
+                0x00002034                fb_text
+ .text.fb_text_width
+                0x0000203c       0x44 C:\msys64\tmp\cciC7n6E.o
+                0x0000203c                fb_text_width
+ .text.fb_number
+                0x00002080       0xf8 C:\msys64\tmp\cciC7n6E.o
+                0x00002080                fb_number
+ .text.key_down
+                0x00002178       0x20 C:\msys64\tmp\cciC7n6E.o
+                0x00002178                key_down
+ .text.key_pressed
+                0x00002198       0x34 C:\msys64\tmp\cciC7n6E.o
+                0x00002198                key_pressed
+ .text.hal_merge_buttons
+                0x000021cc       0x6c C:\msys64\tmp\cciC7n6E.o
+                0x000021cc                hal_merge_buttons
+ .text.score_show
+                0x00002238       0xac C:\msys64\tmp\cciC7n6E.o
+                0x00002238                score_show
+ .text.__mulsi3
+                0x000022e4       0x30 C:\msys64\tmp\ccQw7rsN.o
+                0x000022e4                __mulsi3
+ .text.__udivsi3
+                0x00002314       0x50 C:\msys64\tmp\ccQw7rsN.o
+                0x00002314                __udivsi3
+ .text.__umodsi3
+                0x00002364       0x3c C:\msys64\tmp\ccQw7rsN.o
+                0x00002364                __umodsi3
+ .text.__divsi3
+                0x000023a0       0x74 C:\msys64\tmp\ccQw7rsN.o
+                0x000023a0                __divsi3
+ .text.__modsi3
+                0x00002414       0x74 C:\msys64\tmp\ccQw7rsN.o
+                0x00002414                __modsi3
+ .text.hal_init
+                0x00002488       0x4c C:\msys64\tmp\ccwXrpb2.o
+                0x00002488                hal_init
+ .text.wait_vsync
+                0x000024d4       0x64 C:\msys64\tmp\ccwXrpb2.o
+                0x000024d4                wait_vsync
+ .text.frame_count
+                0x00002538        0xc C:\msys64\tmp\ccwXrpb2.o
+                0x00002538                frame_count
+ .text.rand16   0x00002544       0x3c C:\msys64\tmp\ccwXrpb2.o
+                0x00002544                rand16
+ .text.timer_cycles
+                0x00002580        0xc C:\msys64\tmp\ccwXrpb2.o
+                0x00002580                timer_cycles
+ .text.sw_read  0x0000258c       0x14 C:\msys64\tmp\ccwXrpb2.o
+                0x0000258c                sw_read
+ .text.seg7_hex
+                0x000025a0        0xc C:\msys64\tmp\ccwXrpb2.o
+                0x000025a0                seg7_hex
+
+.rodata         0x000025ac      0x24c
+ *(.rodata .rodata.* .srodata .srodata.*)
+ .rodata.draw_play_full.constprop.0.str1.4
+                0x000025ac      0x16e C:\msys64\tmp\ccBQaSSz.o
+                                  0xf (size before relaxing)
+ .rodata.main.str1.4
+                0x0000271a        0x0 C:\msys64\tmp\ccBQaSSz.o
+                                 0xbf (size before relaxing)
+ *fill*         0x0000271a        0x2 
+ .rodata.main   0x0000271c       0x14 C:\msys64\tmp\ccBQaSSz.o
+ .rodata.icon_x.0
+                0x00002730        0xc C:\msys64\tmp\ccBQaSSz.o
+ .rodata.str1.4
+                0x0000273c        0x0 C:\msys64\tmp\ccBQaSSz.o
+                                 0x9e (size before relaxing)
+ .rodata.nims.1
+                0x0000273c       0x10 C:\msys64\tmp\ccBQaSSz.o
+ .rodata.names.2
+                0x0000274c       0x10 C:\msys64\tmp\ccBQaSSz.o
+ .srodata.SPR_ROUND
+                0x0000275c        0x4 C:\msys64\tmp\ccBQaSSz.o
+ .rodata.mode_names
+                0x00002760        0xc C:\msys64\tmp\ccBQaSSz.o
+ .srodata.map.0
+                0x0000276c        0x5 C:\msys64\tmp\cciC7n6E.o
+ *fill*         0x00002771        0x3 
+ .rodata.font3x5
+                0x00002774       0x80 C:\msys64\tmp\cciC7n6E.o
+ .srodata.hal_fb
+                0x000027f4        0x4 C:\msys64\tmp\ccwXrpb2.o
+                0x000027f4                hal_fb
+
+.rela.dyn       0x000027f8        0x0
+ .rela.text.start
+                0x000027f8        0x0 C:\msys64\tmp\ccWhKTRN.o
+
+.data           0x000027f8        0x4
+ *(.data .data.*)
+                0x00002ff8                        __global_pointer$ = (. + 0x800)
+ *(.sdata .sdata.*)
+ .sdata.rng_state
+                0x000027f8        0x4 C:\msys64\tmp\ccwXrpb2.o
+
+.bss            0x000027fc      0x8a4
+                0x000027fc                        __bss_start = .
+ *(.sbss .sbss.* .bss .bss.* COMMON)
+ .bss.g.3       0x000027fc      0x864 C:\msys64\tmp\ccBQaSSz.o
+ .bss.hal_keys_prev
+                0x00003060       0x20 C:\msys64\tmp\cciC7n6E.o
+                0x00003060                hal_keys_prev
+ .bss.hal_keys_now
+                0x00003080       0x20 C:\msys64\tmp\cciC7n6E.o
+                0x00003080                hal_keys_now
+                0x000030a0                        . = ALIGN (0x4)
+                0x000030a0                        __bss_end = .
+                0x00008000                        __stack_top = (ORIGIN (RAM) + LENGTH (RAM))
+                0x00001000                        __stack_size_min = 0x1000
+                0x00000001                        ASSERT (((__bss_end + __stack_size_min) <= __stack_top), Program terlalu besar: sisa untuk stack kurang dari 4 KB)
+OUTPUT(build/game.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x1c
+ .riscv.attributes
+                0x00000000       0x1a C:\msys64\tmp\ccWhKTRN.o
+ .riscv.attributes
+                0x0000001a       0x1c C:\msys64\tmp\ccBQaSSz.o
+ .riscv.attributes
+                0x00000036       0x1c C:\msys64\tmp\cciC7n6E.o
+ .riscv.attributes
+                0x00000052       0x1c C:\msys64\tmp\ccQw7rsN.o
+ .riscv.attributes
+                0x0000006e       0x1c C:\msys64\tmp\ccwXrpb2.o
+
+.comment        0x00000000       0x33
+ .comment       0x00000000       0x33 C:\msys64\tmp\ccBQaSSz.o
+                                 0x34 (size before relaxing)
+ .comment       0x00000033        0x0 C:\msys64\tmp\cciC7n6E.o
+                                 0x34 (size before relaxing)
+ .comment       0x00000033        0x0 C:\msys64\tmp\ccQw7rsN.o
+                                 0x34 (size before relaxing)
+ .comment       0x00000033        0x0 C:\msys64\tmp\ccwXrpb2.o
+                                 0x34 (size before relaxing)
+
+.note.GNU-stack
+                0x00000000        0x0
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\ccBQaSSz.o
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\cciC7n6E.o
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\ccQw7rsN.o
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\ccwXrpb2.o
